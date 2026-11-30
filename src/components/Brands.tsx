@@ -1,11 +1,11 @@
-import bmw from '../assets/bmw.webp'
+import personbil from '../assets/personbil.webp'
 import elbil from '../assets/elbil.webp'
-import mercedes from '../assets/mercedes.webp'
+import suv from '../assets/suv.webp'
 
 const cars = [
-  { src: bmw, alt: 'BMW', title: 'BMW', text: 'Service etter fabrikkens program.' },
+  { src: personbil, alt: 'Personbil', title: 'Personbil og stasjonsvogn', text: 'Service etter fabrikkens program.' },
   { src: elbil, alt: 'Elbil', title: 'Elbil og hybrid', text: 'Service og reparasjon, også på høyspenningsanlegg.' },
-  { src: mercedes, alt: 'Mercedes', title: 'Mercedes og andre merker', text: 'Garantien beholdes når vi gjør jobben.' },
+  { src: suv, alt: 'SUV', title: 'SUV, firehjulstrekk og varebil', text: 'Garantien beholdes når vi gjør jobben.' },
 ]
 
 export function Brands() {

@@ -7,7 +7,7 @@ import { scrollToSection } from '../scroll'
 
 const links = [
   { id: 'tjenester', label: 'Tjenester' },
-  { id: 'merker', label: 'Bilmerker' },
+  { id: 'merker', label: 'Alle biler' },
   { id: 'om', label: 'Om oss' },
   { id: 'kontakt', label: 'Kontakt' },
 ]
