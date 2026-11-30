@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import { bookingTopics, contact, type BookingTopic } from '../data/site'
+import { PlateInput } from './PlateInput'
 
 interface Props {
   picked: BookingTopic[]
   onToggle: (topic: BookingTopic) => void
   onClearPicked: () => void
+  plate: string
+  onPlate: (v: string) => void
 }
 
 
-export function Booking({ picked, onToggle, onClearPicked }: Props) {
-  const [plate, setPlate] = useState('')
+export function Booking({ picked, onToggle, onClearPicked, plate, onPlate }: Props) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [details, setDetails] = useState('')
@@ -29,7 +31,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
   function reset() {
     setSent(false)
     setTried(false)
-    setPlate('')
+    onPlate('')
     setName('')
     setPhone('')
     setDetails('')
@@ -56,25 +58,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
           <form className="booking__form" onSubmit={submit} noValidate>
             <label className="field">
               <span className="field__label">Registreringsnummer</span>
-              <div className="plate">
-                <div className="plate__country" aria-hidden>
-                  <svg className="plate__flag" viewBox="0 0 22 16" width="22" height="16">
-                    <rect width="22" height="16" fill="#BA0C2F" />
-                    <path d="M6 0h4v16H6zM0 6h22v4H0z" fill="#fff" />
-                    <path d="M7 0h2v16H7zM0 7h22v2H0z" fill="#00205B" />
-                  </svg>
-                  N
-                </div>
-                <input
-                  value={plate}
-                  onChange={(e) => setPlate(e.target.value.toUpperCase())}
-                  placeholder="AB 12345"
-                  maxLength={8}
-                  autoComplete="off"
-                  autoCapitalize="characters"
-                  spellCheck={false}
-                />
-              </div>
+              <PlateInput value={plate} onChange={onPlate} />
             </label>
 
             <fieldset className="field">
@@ -112,7 +96,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
             <div className="booking__row">
               <label className="field field--tight">
                 <span className="field__label">Navn</span>
-                <input className="line-input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+                <input id="booking-name" className="line-input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
               </label>
               <label className="field field--tight">
                 <span className="field__label">Telefon</span>

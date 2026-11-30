@@ -1,11 +1,20 @@
 import type { BookingTopic } from './site'
 
+export type ServiceGroup = 'Vedlikehold' | 'Reparasjon' | 'Tilbehør og pleie'
+
+export const serviceGroups: { name: ServiceGroup; note: string }[] = [
+  { name: 'Vedlikehold', note: 'Det bilen trenger jevnlig' },
+  { name: 'Reparasjon', note: 'Når noe er galt' },
+  { name: 'Tilbehør og pleie', note: 'Det lille ekstra' },
+]
+
 export interface Service {
   title: string
   short: string
   /** Lowercase noun used in the "Bestill …" button. */
   bookLabel: string
   topic: BookingTopic
+  group: ServiceGroup
   time: string
   description: string
   includes: string[]
@@ -18,6 +27,7 @@ export const services: Service[] = [
     short: 'Etter fabrikkens program',
     bookLabel: 'service',
     topic: 'Service',
+    group: 'Vedlikehold',
     time: '2–4 timer',
     description:
       'Vi følger produsentens serviceprogram for din bil, enten den går på strøm, bensin eller diesel. Alt føres i den digitale serviceboken.',
@@ -35,6 +45,7 @@ export const services: Service[] = [
     short: 'Godkjent av Statens vegvesen',
     bookLabel: 'EU-kontroll',
     topic: 'EU-kontroll',
+    group: 'Vedlikehold',
     time: 'ca. 1 time',
     description:
       'Vi er godkjent kontrollorgan og gjør hele kontrollen her. Finner vi feil, får du pris med en gang og kan få det rettet mens bilen står inne.',
@@ -52,6 +63,7 @@ export const services: Service[] = [
     short: 'Motor, girkasse, bremser',
     bookLabel: 'reparasjon',
     topic: 'Reparasjon',
+    group: 'Reparasjon',
     time: 'Etter avtale',
     description:
       'Reparasjoner på de fleste bilmerker. Du får pris før vi starter, og vi ringer deg før vi gjør noe ekstra.',
@@ -69,6 +81,7 @@ export const services: Service[] = [
     short: 'Varsellampe på?',
     bookLabel: 'feilsøking',
     topic: 'Feilsøking',
+    group: 'Reparasjon',
     time: '1–2 timer',
     description:
       'Vi kobler oss til bilens datasystem, leser feilkoder og tester sensorer for å finne den faktiske årsaken.',
@@ -85,6 +98,7 @@ export const services: Service[] = [
     short: 'Service og påfylling',
     bookLabel: 'klimaservice',
     topic: 'Klimaanlegg',
+    group: 'Vedlikehold',
     time: 'ca. 1 time',
     description: 'Vi tømmer anlegget, tester for lekkasjer og fyller nytt kjølemiddel og olje.',
     includes: ['Lekkasjetest', 'Nytt kjølemiddel', 'Bytte av kupéfilter', 'Rens av fordamper ved behov'],
@@ -95,6 +109,7 @@ export const services: Service[] = [
     short: 'Hjulstilling med laser',
     bookLabel: '4-hjulskontroll',
     topic: '4-hjulskontroll',
+    group: 'Reparasjon',
     time: 'ca. 1 time',
     description: 'Vi måler og justerer hjulstillingen slik at hjulene står etter fabrikkens verdier.',
     includes: ['Måling av alle fire hjul', 'Justering av spissing og camber', 'Utskrift før og etter'],
@@ -105,6 +120,7 @@ export const services: Service[] = [
     short: 'Hjulskift og lagring',
     bookLabel: 'dekkskift',
     topic: 'Dekk',
+    group: 'Vedlikehold',
     time: '30 min',
     description:
       'Hjulskift, nye dekk og avbalansering. Dekkene dine kan oppbevares hos oss mellom sesongene.',
@@ -121,6 +137,7 @@ export const services: Service[] = [
     short: 'Hengerfeste, lys, lader',
     bookLabel: 'montering',
     topic: 'Montering',
+    group: 'Tilbehør og pleie',
     time: 'Etter avtale',
     description: 'Tilbehør monteres etter produsentens anvisning, også på elbil.',
     includes: ['Hengerfeste', 'Takstativ', 'Ekstralys', 'Ladeutstyr'],
@@ -131,6 +148,7 @@ export const services: Service[] = [
     short: 'Vask, polering, interiør',
     bookLabel: 'bilpleie',
     topic: 'Bilpleie',
+    group: 'Tilbehør og pleie',
     time: '2–3 timer',
     description:
       'Utvendig vask og polering, og grundig rens av seter, tepper og flater inne.',
