@@ -2,10 +2,10 @@ import type { BookingTopic } from './site'
 
 export type ServiceGroup = 'Vedlikehold' | 'Reparasjon' | 'Tilbehør og pleie'
 
-export const serviceGroups: { name: ServiceGroup; note: string }[] = [
-  { name: 'Vedlikehold', note: 'Det bilen trenger jevnlig' },
-  { name: 'Reparasjon', note: 'Når noe er galt' },
-  { name: 'Tilbehør og pleie', note: 'Det lille ekstra' },
+export const serviceGroups: { name: ServiceGroup }[] = [
+  { name: 'Vedlikehold' },
+  { name: 'Reparasjon' },
+  { name: 'Tilbehør og pleie' },
 ]
 
 export interface Service {

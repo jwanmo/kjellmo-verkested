@@ -3,8 +3,8 @@ import { serviceGroups, services } from '../data/services'
 import { contact, type BookingTopic } from '../data/site'
 
 const drivetrains = [
-  ['Elbil', 'Batteri, høyspenning, programvare'],
-  ['Hybrid', 'Både motor og elsystem'],
+  ['Elbil', 'Batteri og høyspenning'],
+  ['Hybrid', 'Motor og elsystem'],
   ['Bensin', 'Alle årsmodeller'],
   ['Diesel', 'Også varebiler'],
 ]
@@ -16,11 +16,7 @@ export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) 
     <section id="tjenester" className="svc">
       <div className="container svc__inner">
         <aside className="svc__aside">
-          <h2 className="svc__title">Hva trenger bilen din?</h2>
-          <p className="svc__intro">
-            Elbil, hybrid, bensin og diesel. Vi har verktøy og opplæring for alle typer, og jobber på de fleste
-            bilmerker.
-          </p>
+          <h2 className="svc__title" data-reveal>Hva trenger bilen din?</h2>
           <ul className="svc__types" aria-label="Drivlinjer vi har service på">
             {drivetrains.map(([t, d]) => (
               <li key={t}>
@@ -30,17 +26,15 @@ export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) 
             ))}
           </ul>
           <p className="svc__ask">
-            Usikker på hva bilen trenger? Ring <a href={contact.phoneHref}>{contact.phone}</a>, så finner vi ut av det
-            sammen.
+            Usikker? Ring <a href={contact.phoneHref}>{contact.phone}</a>
           </p>
         </aside>
 
         <div className="svc__menu">
           {serviceGroups.map((g) => (
-            <div key={g.name} className="svc__group">
+            <div key={g.name} className="svc__group" data-reveal>
               <div className="svc__group-head">
                 <h3>{g.name}</h3>
-                <span>{g.note}</span>
               </div>
               {services
                 .filter((s) => s.group === g.name)
@@ -65,7 +59,6 @@ export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) 
                       <div className="svc__panel" id={id} role="region" aria-label={s.title}>
                         <div className="svc__panel-inner">
                           <div className="svc__body">
-                            <p className="svc__desc">{s.description}</p>
                             <div className="svc__cols">
                               <div>
                                 <span className="svc__label">Dette gjør vi</span>

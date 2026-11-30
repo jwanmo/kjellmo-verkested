@@ -43,16 +43,14 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
     <section id="bestill" className="container booking">
       <div>
         <h2 className="booking__title">Bestill time</h2>
-        <p className="booking__lead">
-          Fyll inn reg.nr og hva du trenger, så ringer vi deg tilbake med tid og pris. Haster det? Ring oss direkte.
-        </p>
+        <p className="booking__lead">Vi ringer deg tilbake med tid og pris.</p>
         <a href={contact.phoneHref} className="booking__phone">
           {contact.phone}
         </a>
         <div className="booking__hours">{contact.hours}</div>
       </div>
 
-      <div className="booking__card">
+      <div className="booking__card" data-reveal>
         {!sent ? (
           <form className="booking__form" onSubmit={submit} noValidate>
             <label className="field">

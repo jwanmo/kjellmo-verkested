@@ -4,7 +4,7 @@ export function Contact() {
   return (
     <section id="kontakt" className="contact">
       <div className="container contact__inner">
-        <div className="contact__col">
+        <div className="contact__col" data-reveal>
           <span className="eyebrow">Besøk oss</span>
           <a href={contact.mapsHref} target="_blank" rel="noreferrer" className="contact__big">
             {contact.street}
@@ -13,7 +13,7 @@ export function Contact() {
           </a>
           <span className="contact__sub">I Sørlandsparken, rett ved E18.</span>
         </div>
-        <div className="contact__col">
+        <div className="contact__col" data-reveal>
           <span className="eyebrow">Åpningstider</span>
           <span className="contact__big">
             Man–fre
@@ -22,7 +22,7 @@ export function Contact() {
           </span>
           <span className="contact__sub">Lørdag og søndag stengt.</span>
         </div>
-        <div className="contact__col">
+        <div className="contact__col" data-reveal>
           <span className="eyebrow">Kontakt</span>
           <a href={contact.phoneHref} className="contact__big">
             {contact.phone}

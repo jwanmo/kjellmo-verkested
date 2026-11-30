@@ -9,10 +9,12 @@ import { Hero } from './components/Hero'
 import { Perks } from './components/Perks'
 import { Services } from './components/Services'
 import type { BookingTopic } from './data/site'
+import { useReveal } from './hooks/useReveal'
 import { scrollToSection } from './scroll'
 
 export default function App() {
   const [picked, setPicked] = useState<BookingTopic[]>([])
+  useReveal()
 
   const toggle = (t: BookingTopic) =>
     setPicked((p) => (p.includes(t) ? p.filter((x) => x !== t) : [...p, t]))

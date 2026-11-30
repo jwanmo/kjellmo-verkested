@@ -19,10 +19,7 @@ export function Hero() {
             <br />
             Du får lånebil.
           </h1>
-          <p className="hero__lead">
-            Service, reparasjon og EU-kontroll på de fleste bilmerker. Fabrikkgarantien gjelder fortsatt, og du kjører
-            gratis lånebil mens vi jobber.
-          </p>
+          <p className="hero__lead">Service og reparasjon på alle bilmerker. Gratis lånebil mens vi jobber.</p>
           <div className="hero__actions">
             <a href="#tjenester" onClick={anchorTo('tjenester')} className="btn btn--light hero__btn">
               Se tjenestene
