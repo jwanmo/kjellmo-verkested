@@ -1,4 +1,5 @@
 import hero from '../assets/mekaniker.webp'
+import { contact } from '../data/site'
 import { anchorTo } from '../scroll'
 
 export function Hero() {
@@ -23,11 +24,11 @@ export function Hero() {
             gratis lånebil mens vi jobber.
           </p>
           <div className="hero__actions">
-            <a href="#bestill" onClick={anchorTo('bestill')} className="btn btn--light hero__btn">
-              Bestill time
+            <a href="#tjenester" onClick={anchorTo('tjenester')} className="btn btn--light hero__btn">
+              Se tjenestene
             </a>
-            <a href="#tjenester" onClick={anchorTo('tjenester')} className="hero__link">
-              Se hva vi gjør
+            <a href={contact.phoneHref} className="hero__link">
+              Ring {contact.phone}
             </a>
           </div>
         </div>
