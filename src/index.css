@@ -374,6 +374,22 @@ legend.field__label { margin-bottom: 10px; }
 }
 .line-input:focus { border-bottom-color: var(--blue); }
 
+.box-input {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  border: 1.5px solid var(--chip-line);
+  border-radius: 2px;
+  padding: 12px 14px;
+  font-size: 16px;
+  line-height: 1.5;
+  background: #fff;
+  color: var(--ink);
+  outline: 0;
+}
+.box-input::placeholder { color: #8a857b; }
+.box-input:focus { border-color: var(--blue); }
+
 .checkbox { display: flex; gap: 12px; align-items: center; font-size: 15px; color: var(--text-2); cursor: pointer; }
 .checkbox input { width: 18px; height: 18px; margin: 0; accent-color: var(--blue); }
 
@@ -400,6 +416,17 @@ legend.field__label { margin-bottom: 10px; }
 .booking__done-title { font-weight: 700; font-size: 48px; line-height: .95; }
 .booking__done p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--text-2); max-width: 420px; }
 .booking__done-summary { font-size: 13.5px; color: var(--text-3); line-height: 1.7; }
+.booking__done-details {
+  margin: 0;
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--blue);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-2);
+  max-width: 460px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
 
 /* ---------- Contact ---------- */
 .contact { border-top: 1.5px solid var(--ink); }

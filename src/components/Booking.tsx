@@ -12,6 +12,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
   const [plate, setPlate] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [details, setDetails] = useState('')
   const [loaner, setLoaner] = useState(true)
   const [tried, setTried] = useState(false)
   const [sent, setSent] = useState(false)
@@ -31,6 +32,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
     setPlate('')
     setName('')
     setPhone('')
+    setDetails('')
     onClearPicked()
   }
 
@@ -90,6 +92,18 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
               </div>
             </fieldset>
 
+            <label className="field">
+              <span className="field__label">Beskriv kort hva det gjelder</span>
+              <textarea
+                className="box-input"
+                value={details}
+                onChange={(e) => setDetails(e.target.value)}
+                rows={3}
+                maxLength={500}
+                placeholder="F.eks. bytte bremseklosser foran, oljeskift, eller det piper når jeg bremser"
+              />
+            </label>
+
             <div className="booking__row">
               <label className="field field--tight">
                 <span className="field__label">Navn</span>
@@ -127,6 +141,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
             <div className="booking__done-summary">
               {(picked.length ? picked.join(' · ') : 'Ikke spesifisert') + (loaner ? ' · Lånebil ønsket' : '')}
             </div>
+            {details.trim() && <blockquote className="booking__done-details">{details.trim()}</blockquote>}
             <button type="button" className="btn btn--outline-dark" onClick={reset}>
               Ny bestilling
             </button>
