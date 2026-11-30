@@ -2,6 +2,13 @@ import { useState } from 'react'
 import { serviceGroups, services } from '../data/services'
 import { contact, type BookingTopic } from '../data/site'
 
+// Drop a photo named after a service's slug (e.g. eu-kontroll.jpg) into src/assets/tjenester/ and it shows up.
+const images = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>('../assets/tjenester/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' }),
+  ).map(([path, url]) => [path.split('/').pop()!.replace(/\.\w+$/, ''), url]),
+)
+
 const drivetrains = [
   ['Elbil', 'Batteri og høyspenning'],
   ['Hybrid', 'Motor og elsystem'],
@@ -16,7 +23,7 @@ export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) 
     <section id="tjenester" className="svc">
       <div className="container svc__inner">
         <aside className="svc__aside">
-          <h2 className="svc__title" data-reveal>Hva trenger bilen din?</h2>
+          <h2 className="svc__eyebrow" data-reveal>Vi har service på</h2>
           <ul className="svc__types" aria-label="Drivlinjer vi har service på">
             {drivetrains.map(([t, d]) => (
               <li key={t}>
@@ -59,6 +66,9 @@ export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) 
                       <div className="svc__panel" id={id} role="region" aria-label={s.title}>
                         <div className="svc__panel-inner">
                           <div className="svc__body">
+                            {images[s.slug] && (
+                              <img className="svc__img" src={images[s.slug]} alt={s.title} loading="lazy" />
+                            )}
                             <div className="svc__cols">
                               <div>
                                 <span className="svc__label">Dette gjør vi</span>
