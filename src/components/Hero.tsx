@@ -1,5 +1,4 @@
-import heroJpg from '../assets/mekaniker.jpg'
-import heroWebp from '../assets/mekaniker.webp'
+import hero from '../assets/mekaniker.webp'
 import { contact } from '../data/site'
 import { anchorTo } from '../scroll'
 
@@ -7,10 +6,9 @@ export function Hero({ showImage = true }: { showImage?: boolean }) {
   return (
     <section className="hero">
       {showImage && (
-        <picture className="hero__media">
-          <source srcSet={heroWebp} type="image/webp" />
-          <img src={heroJpg} alt="" fetchPriority="high" />
-        </picture>
+        <div className="hero__media">
+          <img src={hero} alt="" fetchPriority="high" />
+        </div>
       )}
       <div className="hero__shade hero__shade--side" aria-hidden />
       <div className="hero__shade hero__shade--bottom" aria-hidden />

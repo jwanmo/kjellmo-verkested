@@ -10,5 +10,5 @@ npm run build    # static output in dist/ (relative paths, deployable anywhere)
 
 - Content lives in `src/data/` (`site.ts` = contact, perks, booking chips; `services.ts` = the nine services).
 - Opening status in the top bar is computed in Europe/Oslo time and refreshes every minute.
-- Booking form: set `VITE_BOOKING_ENDPOINT` to POST requests as JSON
-  (`{ plate, name, phone, topics, loaner }`). Without it, the form only shows the confirmation, like the prototype.
+- UI only, no backend: the booking form validates and shows the confirmation locally; nothing is sent.
+- `npm run build:single` makes one self-contained `dist-single/index.html` (images inlined) that can be opened directly or sent to the client.

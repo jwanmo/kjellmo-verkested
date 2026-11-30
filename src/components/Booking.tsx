@@ -1,37 +1,12 @@
 import { useState } from 'react'
 import { bookingTopics, contact, type BookingTopic } from '../data/site'
 
-export interface BookingRequest {
-  plate: string
-  name: string
-  phone: string
-  topics: BookingTopic[]
-  loaner: boolean
-}
-
 interface Props {
   picked: BookingTopic[]
   onToggle: (topic: BookingTopic) => void
   onClearPicked: () => void
 }
 
-const endpoint = import.meta.env.VITE_BOOKING_ENDPOINT as string | undefined
-
-/**
- * Sends the request to VITE_BOOKING_ENDPOINT as JSON when configured.
- * Without an endpoint (e.g. the client preview) it only shows the confirmation.
- */
-async function sendBooking(req: BookingRequest) {
-  if (!endpoint) return
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(req),
-  })
-  if (!res.ok) throw new Error(`Booking failed: ${res.status}`)
-}
-
-type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 export function Booking({ picked, onToggle, onClearPicked }: Props) {
   const [plate, setPlate] = useState('')
@@ -39,27 +14,19 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
   const [phone, setPhone] = useState('')
   const [loaner, setLoaner] = useState(true)
   const [tried, setTried] = useState(false)
-  const [status, setStatus] = useState<Status>('idle')
+  const [sent, setSent] = useState(false)
 
   const ready = plate.trim().length >= 4 && phone.trim().length >= 8 && name.trim().length > 0
 
-  async function submit(e: React.FormEvent) {
+  // UI only: no request is sent, the confirmation is shown locally.
+  function submit(e: React.FormEvent) {
     e.preventDefault()
-    if (!ready) {
-      setTried(true)
-      return
-    }
-    setStatus('sending')
-    try {
-      await sendBooking({ plate: plate.trim(), name: name.trim(), phone: phone.trim(), topics: picked, loaner })
-      setStatus('sent')
-    } catch {
-      setStatus('error')
-    }
+    if (ready) setSent(true)
+    else setTried(true)
   }
 
   function reset() {
-    setStatus('idle')
+    setSent(false)
     setTried(false)
     setPlate('')
     setName('')
@@ -67,14 +34,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
     onClearPicked()
   }
 
-  const label =
-    status === 'sending'
-      ? 'Sender …'
-      : status === 'error'
-        ? `Noe gikk galt. Prøv igjen eller ring ${contact.phone}`
-        : !ready && tried
-          ? 'Fyll inn reg.nr, navn og telefon'
-          : 'Send forespørsel'
+  const label = !ready && tried ? 'Fyll inn reg.nr, navn og telefon' : 'Send forespørsel'
 
   return (
     <section id="bestill" className="container booking">
@@ -90,7 +50,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
       </div>
 
       <div className="booking__card">
-        {status !== 'sent' ? (
+        {!sent ? (
           <form className="booking__form" onSubmit={submit} noValidate>
             <label className="field">
               <span className="field__label">Registreringsnummer</span>
@@ -153,11 +113,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
               Jeg ønsker gratis lånebil
             </label>
 
-            <button
-              type="submit"
-              className={`booking__submit${ready ? ' is-ready' : ''}`}
-              disabled={status === 'sending'}
-            >
+            <button type="submit" className={`booking__submit${ready ? ' is-ready' : ''}`}>
               <span>{label}</span>
             </button>
           </form>

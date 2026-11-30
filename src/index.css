@@ -393,7 +393,7 @@ legend.field__label { margin-bottom: 10px; }
   transition: background-color .15s;
 }
 .booking__submit.is-ready { background: var(--blue); }
-.booking__submit:disabled { cursor: progress; opacity: .85; }
+
 
 .booking__done { display: flex; flex-direction: column; gap: 18px; min-height: 360px; justify-content: center; }
 .booking__done-kicker { font-size: 12px; color: var(--success); }
