@@ -15,7 +15,6 @@ export interface Service {
   bookLabel: string
   topic: BookingTopic
   group: ServiceGroup
-  time: string
   description: string
   includes: string[]
   why: string
@@ -28,7 +27,6 @@ export const services: Service[] = [
     bookLabel: 'service',
     topic: 'Service',
     group: 'Vedlikehold',
-    time: '2–4 timer',
     description:
       'Vi følger produsentens serviceprogram for din bil, enten den går på strøm, bensin eller diesel. Alt føres i den digitale serviceboken.',
     includes: [
@@ -46,7 +44,6 @@ export const services: Service[] = [
     bookLabel: 'EU-kontroll',
     topic: 'EU-kontroll',
     group: 'Vedlikehold',
-    time: 'ca. 1 time',
     description:
       'Vi er godkjent kontrollorgan og gjør hele kontrollen her. Finner vi feil, får du pris med en gang og kan få det rettet mens bilen står inne.',
     includes: [
@@ -64,7 +61,6 @@ export const services: Service[] = [
     bookLabel: 'reparasjon',
     topic: 'Reparasjon',
     group: 'Reparasjon',
-    time: 'Etter avtale',
     description:
       'Reparasjoner på de fleste bilmerker. Du får pris før vi starter, og vi ringer deg før vi gjør noe ekstra.',
     includes: [
@@ -82,7 +78,6 @@ export const services: Service[] = [
     bookLabel: 'feilsøking',
     topic: 'Feilsøking',
     group: 'Reparasjon',
-    time: '1–2 timer',
     description:
       'Vi kobler oss til bilens datasystem, leser feilkoder og tester sensorer for å finne den faktiske årsaken.',
     includes: [
@@ -99,7 +94,6 @@ export const services: Service[] = [
     bookLabel: 'klimaservice',
     topic: 'Klimaanlegg',
     group: 'Vedlikehold',
-    time: 'ca. 1 time',
     description: 'Vi tømmer anlegget, tester for lekkasjer og fyller nytt kjølemiddel og olje.',
     includes: ['Lekkasjetest', 'Nytt kjølemiddel', 'Bytte av kupéfilter', 'Rens av fordamper ved behov'],
     why: 'Anlegget mister kjølemiddel over tid. Et godt klimaanlegg holder rutene fri for dugg om vinteren, og det handler om sikt.',
@@ -110,7 +104,6 @@ export const services: Service[] = [
     bookLabel: '4-hjulskontroll',
     topic: '4-hjulskontroll',
     group: 'Reparasjon',
-    time: 'ca. 1 time',
     description: 'Vi måler og justerer hjulstillingen slik at hjulene står etter fabrikkens verdier.',
     includes: ['Måling av alle fire hjul', 'Justering av spissing og camber', 'Utskrift før og etter'],
     why: 'Feil hjulstilling sliter dekkene ujevnt og får bilen til å trekke. Anbefales etter dekkskift eller kantsteinsmell.',
@@ -121,7 +114,6 @@ export const services: Service[] = [
     bookLabel: 'dekkskift',
     topic: 'Dekk',
     group: 'Vedlikehold',
-    time: '30 min',
     description:
       'Hjulskift, nye dekk og avbalansering. Dekkene dine kan oppbevares hos oss mellom sesongene.',
     includes: [
@@ -138,7 +130,6 @@ export const services: Service[] = [
     bookLabel: 'montering',
     topic: 'Montering',
     group: 'Tilbehør og pleie',
-    time: 'Etter avtale',
     description: 'Tilbehør monteres etter produsentens anvisning, også på elbil.',
     includes: ['Hengerfeste', 'Takstativ', 'Ekstralys', 'Ladeutstyr'],
     why: 'Feil montering kan påvirke bilens elektronikk og garanti. Riktig montert fungerer utstyret trygt i mange år.',
@@ -149,7 +140,6 @@ export const services: Service[] = [
     bookLabel: 'bilpleie',
     topic: 'Bilpleie',
     group: 'Tilbehør og pleie',
-    time: '2–3 timer',
     description:
       'Utvendig vask og polering, og grundig rens av seter, tepper og flater inne.',
     includes: [

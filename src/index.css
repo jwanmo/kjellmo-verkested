@@ -301,7 +301,7 @@ img { max-width: 100%; }
 .svc__row {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr auto 28px;
+  grid-template-columns: 1fr 28px;
   align-items: center;
   gap: 20px;
   padding: 22px 0;
@@ -314,7 +314,6 @@ img { max-width: 100%; }
 .svc__row-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .svc__row-title { font-size: clamp(21px, 2vw, 26px); font-weight: 700; letter-spacing: -.01em; line-height: 1.15; transition: color .15s; }
 .svc__row-short { font-size: 14.5px; color: var(--text-4); }
-.svc__row-time { font-size: 14px; color: var(--text-3); white-space: nowrap; }
 .svc__row:hover .svc__row-title, .svc__item.is-open .svc__row-title { color: var(--blue); }
 .svc__plus { position: relative; width: 28px; height: 28px; border: 1.5px solid var(--chip-line); border-radius: 50%; transition: border-color .15s, background-color .15s; }
 .svc__plus::before, .svc__plus::after {
@@ -357,8 +356,7 @@ img { max-width: 100%; }
 }
 @media (max-width: 480px) {
   .svc__row { grid-template-columns: 1fr 28px; gap: 14px; }
-  .svc__row-time { display: none; }
-}
+  }
 
 /* ---------- Brands ---------- */
 .brands { padding: clamp(64px, 8vw, 120px) 0; }

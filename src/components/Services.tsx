@@ -60,7 +60,6 @@ export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) 
                           <span className="svc__row-title">{s.title}</span>
                           <span className="svc__row-short">{s.short}</span>
                         </span>
-                        <span className="svc__row-time">{s.time}</span>
                         <span className="svc__plus" aria-hidden />
                       </button>
                       <div className="svc__panel" id={id} role="region" aria-label={s.title}>
@@ -85,7 +84,7 @@ export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) 
                               <button type="button" className="btn btn--dark btn--md" onClick={() => onBook(s.topic)}>
                                 Bestill {s.bookLabel}
                               </button>
-                              <span className="svc__meta">{s.time} · Gratis lånebil</span>
+                              <span className="svc__meta">Gratis lånebil mens vi jobber</span>
                             </div>
                           </div>
                         </div>
