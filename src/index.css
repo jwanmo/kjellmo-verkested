@@ -245,17 +245,35 @@ img { max-width: 100%; }
 @media (max-width: 480px) { .quick__btn { flex: 1 1 100%; } .quick__row .plate { max-width: none; } }
 
 /* ---------- Perks ---------- */
-.perks { background: var(--ink); color: var(--paper); }
+.perks { background: var(--card); border-bottom: 1px solid var(--line); }
 .perks__inner {
   list-style: none;
   margin: 0 auto;
-  padding-top: 18px;
-  padding-bottom: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 36px;
-  font-size: 15.5px;
-  font-weight: 500;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.perks__inner li {
+  padding: 26px 24px;
+  border-left: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.perks__inner li:first-child { border-left: 0; padding-left: 0; }
+.perks__inner li::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-bottom: 14px;
+  background: var(--blue);
+}
+@media (max-width: 860px) {
+  .perks__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .perks__inner li { padding: 22px 16px; }
+  .perks__inner li:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .perks__inner li:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
 
 /* ---------- Services ---------- */
