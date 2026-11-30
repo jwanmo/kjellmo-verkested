@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { serviceGroups, services } from '../data/services'
-import { contact, type BookingTopic } from '../data/site'
+import type { BookingTopic } from '../data/site'
 
 // Drop a photo named after a service's slug (e.g. eu-kontroll.jpg) into src/assets/tjenester/ and it shows up.
 const images = Object.fromEntries(
@@ -9,34 +9,12 @@ const images = Object.fromEntries(
   ).map(([path, url]) => [path.split('/').pop()!.replace(/\.\w+$/, ''), url]),
 )
 
-const drivetrains = [
-  ['Elbil', 'Batteri og høyspenning'],
-  ['Hybrid', 'Motor og elsystem'],
-  ['Bensin', 'Alle årsmodeller'],
-  ['Diesel', 'Også varebiler'],
-]
-
 export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) {
   const [open, setOpen] = useState<string | null>(services[0].title)
 
   return (
     <section id="tjenester" className="svc">
       <div className="container svc__inner">
-        <aside className="svc__aside">
-          <h2 className="svc__eyebrow" data-reveal>Vi har service på</h2>
-          <ul className="svc__types" aria-label="Drivlinjer vi har service på">
-            {drivetrains.map(([t, d]) => (
-              <li key={t}>
-                <strong>{t}</strong>
-                <span>{d}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="svc__ask">
-            Usikker? Ring <a href={contact.phoneHref}>{contact.phone}</a>
-          </p>
-        </aside>
-
         <div className="svc__menu">
           {serviceGroups.map((g) => (
             <div key={g.name} className="svc__group" data-reveal>
