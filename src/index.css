@@ -233,16 +233,10 @@ img { max-width: 100%; }
 }
 .hero__kicker { margin: 0 0 20px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #b9c3cc; }
 
-.quick { margin-top: 40px; display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
-.quick__label { font-size: 14px; font-weight: 600; color: #dadde0; }
-.quick__row { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
-.quick__row .plate { flex: 1 1 260px; max-width: 340px; border-color: #fff; }
-.quick__row .plate input { font-size: 26px; padding: 10px 14px; }
-.quick__btn { justify-content: center; padding: 0 26px; min-height: 58px; font-size: 17px; }
-.quick__alt { font-size: 14px; color: #b9c3cc; }
-.quick__alt a { color: #fff; font-weight: 650; border-bottom: 1px solid rgba(255, 255, 255, .5); }
-.quick__alt a:hover { color: #fff; border-bottom-color: #fff; }
-@media (max-width: 480px) { .quick__btn { flex: 1 1 100%; } .quick__row .plate { max-width: none; } }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
+.hero__btn { padding: 18px 30px; font-size: 17px; }
+.hero__link { color: #fff; font-size: 17px; font-weight: 600; padding: 6px 0; border-bottom: 1.5px solid rgba(255, 255, 255, .45); }
+.hero__link:hover { color: #fff; border-bottom-color: #fff; }
 
 /* ---------- Perks ---------- */
 .perks { background: var(--card); border-bottom: 1px solid var(--line); }

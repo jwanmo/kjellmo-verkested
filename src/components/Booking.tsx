@@ -6,12 +6,11 @@ interface Props {
   picked: BookingTopic[]
   onToggle: (topic: BookingTopic) => void
   onClearPicked: () => void
-  plate: string
-  onPlate: (v: string) => void
 }
 
 
-export function Booking({ picked, onToggle, onClearPicked, plate, onPlate }: Props) {
+export function Booking({ picked, onToggle, onClearPicked }: Props) {
+  const [plate, setPlate] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [details, setDetails] = useState('')
@@ -31,7 +30,7 @@ export function Booking({ picked, onToggle, onClearPicked, plate, onPlate }: Pro
   function reset() {
     setSent(false)
     setTried(false)
-    onPlate('')
+    setPlate('')
     setName('')
     setPhone('')
     setDetails('')
@@ -58,7 +57,7 @@ export function Booking({ picked, onToggle, onClearPicked, plate, onPlate }: Pro
           <form className="booking__form" onSubmit={submit} noValidate>
             <label className="field">
               <span className="field__label">Registreringsnummer</span>
-              <PlateInput value={plate} onChange={onPlate} />
+              <PlateInput value={plate} onChange={setPlate} />
             </label>
 
             <fieldset className="field">
@@ -96,7 +95,7 @@ export function Booking({ picked, onToggle, onClearPicked, plate, onPlate }: Pro
             <div className="booking__row">
               <label className="field field--tight">
                 <span className="field__label">Navn</span>
-                <input id="booking-name" className="line-input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+                <input className="line-input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
               </label>
               <label className="field field--tight">
                 <span className="field__label">Telefon</span>

@@ -1,14 +1,7 @@
 import hero from '../assets/mekaniker.webp'
-import { contact } from '../data/site'
-import { PlateInput } from './PlateInput'
+import { anchorTo } from '../scroll'
 
-interface Props {
-  plate: string
-  onPlate: (v: string) => void
-  onStart: () => void
-}
-
-export function Hero({ plate, onPlate, onStart }: Props) {
+export function Hero() {
   return (
     <section className="hero">
       <div className="hero__media">
@@ -29,27 +22,14 @@ export function Hero({ plate, onPlate, onStart }: Props) {
             Service, reparasjon og EU-kontroll på de fleste bilmerker. Fabrikkgarantien gjelder fortsatt, og du kjører
             gratis lånebil mens vi jobber.
           </p>
-
-          <form
-            className="quick"
-            onSubmit={(e) => {
-              e.preventDefault()
-              onStart()
-            }}
-          >
-            <label className="quick__label" htmlFor="quick-plate">
-              Start bestillingen med registreringsnummeret
-            </label>
-            <div className="quick__row">
-              <PlateInput id="quick-plate" value={plate} onChange={onPlate} />
-              <button type="submit" className="btn btn--light quick__btn">
-                Bestill time
-              </button>
-            </div>
-            <span className="quick__alt">
-              Eller ring <a href={contact.phoneHref}>{contact.phone}</a>
-            </span>
-          </form>
+          <div className="hero__actions">
+            <a href="#bestill" onClick={anchorTo('bestill')} className="btn btn--light hero__btn">
+              Bestill time
+            </a>
+            <a href="#tjenester" onClick={anchorTo('tjenester')} className="hero__link">
+              Se hva vi gjør
+            </a>
+          </div>
         </div>
       </div>
     </section>

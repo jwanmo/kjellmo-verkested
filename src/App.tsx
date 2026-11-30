@@ -13,7 +13,6 @@ import { scrollToSection } from './scroll'
 
 export default function App() {
   const [picked, setPicked] = useState<BookingTopic[]>([])
-  const [plate, setPlate] = useState('')
 
   const toggle = (t: BookingTopic) =>
     setPicked((p) => (p.includes(t) ? p.filter((x) => x !== t) : [...p, t]))
@@ -23,21 +22,16 @@ export default function App() {
     scrollToSection('bestill')
   }
 
-  const startBooking = () => {
-    scrollToSection('bestill')
-    setTimeout(() => document.getElementById('booking-name')?.focus({ preventScroll: true }), 600)
-  }
-
   return (
     <div className="page">
       <Header />
       <main>
-        <Hero plate={plate} onPlate={setPlate} onStart={startBooking} />
+        <Hero />
         <Perks />
         <Services onBook={bookService} />
         <Brands />
         <About />
-        <Booking picked={picked} onToggle={toggle} onClearPicked={() => setPicked([])} plate={plate} onPlate={setPlate} />
+        <Booking picked={picked} onToggle={toggle} onClearPicked={() => setPicked([])} />
         <Contact />
       </main>
       <Footer />
