@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024">
+<ellipse cx="460" cy="810" rx="170" ry="14" fill="#DCE8FA"/>
+<circle cx="400" cy="430" r="34" fill="#EAF3FF" stroke="#A9C8F5" stroke-width="6"/><circle cx="470" cy="370" r="22" fill="#EAF3FF" stroke="#A9C8F5" stroke-width="6"/><circle cx="540" cy="420" r="28" fill="#EAF3FF" stroke="#A9C8F5" stroke-width="6"/><circle cx="610" cy="340" r="18" fill="#EAF3FF" stroke="#A9C8F5" stroke-width="6"/><circle cx="660" cy="460" r="24" fill="#EAF3FF" stroke="#A9C8F5" stroke-width="6"/><circle cx="330" cy="360" r="16" fill="#EAF3FF" stroke="#A9C8F5" stroke-width="6"/>
+<path d="M330 560 L590 560 L560 800 L360 800 Z" fill="#2B7FFF"/>
+<rect x="316" y="540" width="288" height="40" rx="14" fill="#1B2F5E"/>
+<path d="M340 545 Q460 440 580 545" fill="none" stroke="#1B2F5E" stroke-width="12"/>
+<rect x="420" y="490" width="150" height="80" rx="22" fill="#FFD21F" transform="rotate(-10 495 530)"/>
+<g fill="#FFD21F">
+  <path d="M1220 330 l14 36 l36 14 l-36 14 l-14 36 l-14 -36 l-36 -14 l36 -14z"/>
+  <path d="M1300 440 l9 22 l22 9 l-22 9 l-9 22 l-9 -22 l-22 -9 l22 -9z"/>
+</g>
+<g transform="translate(700,480) scale(1.0)">
+  <ellipse cx="230" cy="318" rx="270" ry="16" fill="#DCE8FA"/>
+  <rect x="32" y="262" width="76" height="48" rx="14" fill="#1B2F5E"/>
+  <rect x="352" y="262" width="76" height="48" rx="14" fill="#1B2F5E"/>
+  <ellipse cx="-4" cy="104" rx="30" ry="17" fill="#B7D2F7"/>
+  <ellipse cx="464" cy="104" rx="30" ry="17" fill="#B7D2F7"/>
+  <path d="M78 124 L128 26 Q140 4 166 4 L294 4 Q320 4 332 26 L382 124 Z" fill="#F4F8FE" stroke="#B7D2F7" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M112 118 L150 40 Q157 26 174 26 L286 26 Q303 26 310 40 L348 118 Z" fill="#FFFFFF"/>
+  <rect x="0" y="110" width="460" height="168" rx="58" fill="#E3EEFC" stroke="#B7D2F7" stroke-width="8"/>
+  <circle cx="112" cy="182" r="21" fill="#1B2F5E"/>
+  <circle cx="348" cy="182" r="21" fill="#1B2F5E"/>
+  <path d="M164 226 Q230 252 296 226" fill="none" stroke="#1B2F5E" stroke-width="8" stroke-linecap="round"/>
+  <rect x="38" y="232" width="72" height="22" rx="11" fill="#A9C8F5"/>
+  <rect x="350" y="232" width="72" height="22" rx="11" fill="#A9C8F5"/>
+  
+</g></svg>

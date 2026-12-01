@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Kjellemo Bil – forslag til ny nettside</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap">
+<style>
+html,body{margin:0;background:#141516}
+a{color:#1D4E89;text-decoration:none}
+a:hover{color:#141516}
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+<section data-label="Tittel" data-screen-label="01" data-speaker-notes="Kort intro: hvorfor vi har sett på nettsiden, og hva vi vil vise i dag." style="background:#141516;color:#F1EEE8;font-family:'Schibsted Grotesk',sans-serif;padding:110px 130px;display:flex;flex-direction:column;justify-content:space-between">
+  <div style="position:relative;z-index:1;display:flex;justify-content:space-between;font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#A9A398">
+    <span>Forslag til ny nettside</span><span>November 2026</span>
+  </div>
+  <div style="position:relative;z-index:1">
+    <div style="display:flex;align-items:baseline;gap:22px;font-size:260px;line-height:1.02;letter-spacing:-.02em;">
+      <span style="font-weight:700">Kjellemo</span><span style="font-weight:500;color:#1D4E89">Bil</span>
+    </div>
+    <p style="margin:48px 0 0;font-size:40px;line-height:1.35;color:#C9C4BA;max-width:1100px">En enklere, tydeligere nettside som får flere til å bestille time.</p>
+  </div>
+  <img src="assets/verksted-fasade.png" alt="" style="position:absolute;top:0;right:0;width:760px;height:100%;object-fit:cover;object-position:30% center;opacity:.55;pointer-events:none">
+</section>
+
+<section data-label="I dag" data-screen-label="02" data-speaker-notes="Gå gjennom hvert punkt. Vis gjerne dagens side i nettleseren samtidig." style="background:#F1EEE8;color:#141516;font-family:'Schibsted Grotesk',sans-serif;padding:110px 130px;display:flex;flex-direction:column;gap:64px">
+  <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#6B675F">01 · Slik er det i dag</div>
+  <h2 style="margin:0;font-weight:700;font-size:120px;line-height:1.02;max-width:1500px">Mye informasjon, lite hjelp til kunden.</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0 100px;border-top:2px solid #141516;margin-top:auto">
+    <div style="padding:34px 0;border-bottom:1px solid #CFC9BD;display:flex;gap:28px"><span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#1D4E89;padding-top:6px">A</span><span style="font-size:34px;line-height:1.3">Telefon og e-post står 3–4 ganger på hver side.</span></div>
+    <div style="padding:34px 0;border-bottom:1px solid #CFC9BD;display:flex;gap:28px"><span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#1D4E89;padding-top:6px">B</span><span style="font-size:34px;line-height:1.3">Tjenestene er bare overskrifter, uten forklaring.</span></div>
+    <div style="padding:34px 0;border-bottom:1px solid #CFC9BD;display:flex;gap:28px"><span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#1D4E89;padding-top:6px">C</span><span style="font-size:34px;line-height:1.3">«Bestill»-knappen fører ikke til noen bestilling.</span></div>
+    <div style="padding:34px 0;border-bottom:1px solid #CFC9BD;display:flex;gap:28px"><span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#1D4E89;padding-top:6px">D</span><span style="font-size:34px;line-height:1.3">Ikoner og bilder fra et standard WordPress-tema.</span></div>
+    <div style="padding:34px 0;border-bottom:1px solid #CFC9BD;display:flex;gap:28px"><span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#1D4E89;padding-top:6px">E</span><span style="font-size:34px;line-height:1.3">Lånebil og garanti, de beste argumentene, forsvinner i mengden.</span></div>
+    <div style="padding:34px 0;border-bottom:1px solid #CFC9BD;display:flex;gap:28px"><span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#1D4E89;padding-top:6px">F</span><span style="font-size:34px;line-height:1.3">Skrivefeil: «reperasjon», «Kjellmobil».</span></div>
+  </div>
+</section>
+
+<section data-label="Mål" data-screen-label="03" data-speaker-notes="Ett mål styrer alle valg: bestilling. Alt annet støtter det." style="background:#1D4E89;color:#fff;font-family:'Schibsted Grotesk',sans-serif;padding:110px 130px;display:flex;flex-direction:column;justify-content:space-between">
+  <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;">02 · Målet</div>
+  <h2 style="margin:0;font-weight:700;font-size:200px;line-height:1.02;letter-spacing:-.02em;">Flere bestillinger. Færre telefoner med spørsmål.</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:60px;font-size:32px;line-height:1.35">
+    <div style="border-top:2px solid rgba(255,255,255,.7);padding-top:24px"><b>Si det én gang.</b> Kontaktinfo på ett fast sted.</div>
+    <div style="border-top:2px solid rgba(255,255,255,.7);padding-top:24px"><b>Vis fordelene.</b> Lånebil og garanti først.</div>
+    <div style="border-top:2px solid rgba(255,255,255,.7);padding-top:24px"><b>Gjør det enkelt.</b> Bestill med reg.nr og telefon.</div>
+  </div>
+</section>
+
+<section data-label="Visuell retning" data-screen-label="04" data-speaker-notes="Inspirert av verkstedet: mørk asfalt, lyst papir, fjordblå. Én rolig norsk grotesk." style="background:#F1EEE8;color:#141516;font-family:'Schibsted Grotesk',sans-serif;padding:110px 130px;display:grid;grid-template-columns:1fr 1fr;gap:100px">
+  <div style="display:flex;flex-direction:column;gap:48px">
+    <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#6B675F">03 · Visuell retning</div>
+    <h2 style="margin:0;font-weight:700;font-size:110px;line-height:1.02">Verksted, ikke reklamebyrå.</h2>
+    <p style="margin:0;font-size:32px;line-height:1.45;color:#3B3934">Rolig grunnfarge, én tydelig signalfarge og kraftig skrift som leses på avstand. Bildene bør være ekte bilder fra verkstedet og de som jobber der.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:36px;justify-content:center">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);height:300px;border:1px solid #CFC9BD">
+      <div style="background:#141516;color:#F1EEE8;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Schibsted Grotesk',sans-serif;font-size:24px">Asfalt<br>#141516</div>
+      <div style="background:#F1EEE8;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Schibsted Grotesk',sans-serif;font-size:24px">Papir<br>#F1EEE8</div>
+      <div style="background:#1D4E89;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Schibsted Grotesk',sans-serif;font-size:24px">Fjord<br>#1D4E89</div>
+    </div>
+    <div style="border-top:2px solid #141516;padding-top:28px;display:flex;flex-direction:column;gap:14px">
+      <span style="font-weight:700;font-size:96px;line-height:1">Schibsted Grotesk</span>
+      <span style="font-size:32px;color:#3B3934">Én skrift for alt, utviklet i Norge. Vanlig setningsstil, ingen store bokstaver.</span>
+    </div>
+  </div>
+</section>
+
+<section data-label="Forsiden" data-screen-label="05" data-speaker-notes="Klikk inn i prototypen og vis hero, fordelene og tjenestelisten." style="background:#141516;color:#F1EEE8;font-family:'Schibsted Grotesk',sans-serif;padding:90px 130px;display:grid;grid-template-columns:520px 1fr;gap:80px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:36px">
+    <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#A9A398">04 · Forsiden</div>
+    <h2 style="margin:0;font-weight:700;font-size:96px;line-height:1.02">Viktigst øverst.</h2>
+    <p style="margin:0;font-size:30px;line-height:1.45;color:#C9C4BA">Lånebil i overskriften. Ring eller bestill med ett klikk. Åpent/stengt vises live i toppen.</p>
+  </div>
+  <div style="width:1110px;height:694px;overflow:hidden;background:#F1EEE8;box-shadow:0 30px 80px rgba(0,0,0,.45)">
+    <iframe src="Kjellemo Bil.dc.html" style="width:1440px;height:900px;border:0;transform:scale(.7708);transform-origin:0 0"></iframe>
+  </div>
+</section>
+
+<section data-label="Tjenester" data-screen-label="06" data-speaker-notes="Før: ni overskrifter. Etter: ni tjenester med én setning hver, og klikk går rett til bestilling." style="background:#F1EEE8;color:#141516;font-family:'Schibsted Grotesk',sans-serif;padding:110px 130px;display:flex;flex-direction:column;gap:56px">
+  <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#6B675F">05 · Tjenester</div>
+  <h2 style="margin:0;font-weight:700;font-size:110px;line-height:1.02">Fra overskrifter til svar.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:auto">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#8A857B;">Før</span>
+      <div style="border:1px dashed #A9A398;padding:36px;font-size:40px;font-weight:700;line-height:1.5;color:#8A857B">Service på bil<br>Reparasjon<br>PKK (EU kontroll)<br>Kupérens</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#1D4E89;">Etter</span>
+      <div style="border-top:2px solid #141516">
+        <div style="padding:22px 0;border-bottom:1px solid #CFC9BD;display:flex;flex-direction:column;gap:6px"><span style="font-weight:750;font-size:36px;">Service</span><span style="font-size:26px;color:#5A564F">Bensin, diesel, el og hybrid. Garantien holder.</span></div>
+        <div style="padding:22px 0;border-bottom:1px solid #CFC9BD;display:flex;flex-direction:column;gap:6px"><span style="font-weight:750;font-size:36px;">EU-kontroll (PKK)</span><span style="font-size:26px;color:#5A564F">Finner vi feil, retter vi dem mens bilen står her.</span></div>
+        <div style="padding:22px 0;border-bottom:1px solid #CFC9BD;display:flex;flex-direction:column;gap:6px"><span style="font-weight:750;font-size:36px;">Feilsøking</span><span style="font-size:26px;color:#5A564F">Lyser det en varsellampe? Vi finner årsaken.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="Bestilling" data-screen-label="07" data-speaker-notes="Skjemaet kan sendes til post@ i første omgang. Senere kan det kobles til verkstedsystemet." style="background:#141516;color:#F1EEE8;font-family:'Schibsted Grotesk',sans-serif;padding:110px 130px;display:flex;flex-direction:column;gap:64px">
+  <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#A9A398">06 · Bestill time</div>
+  <h2 style="margin:0;font-weight:700;font-size:130px;line-height:1.02">Tre felt. Ferdig.</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:60px;margin-top:auto">
+    <div style="border-top:2px solid #8FB4E6;padding-top:28px;display:flex;flex-direction:column;gap:20px">
+      <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#8FB4E6">01</span>
+      <div style="display:flex;border:3px solid #F1EEE8;border-radius:8px;overflow:hidden;width:380px;background:#fff"><div style="background:#1F4FA8;width:52px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-weight:700;font-size:24px">N</div><span style="padding:14px 22px;font-weight:700;font-size:48px;color:#141516">AB 12345</span></div>
+      <span style="font-size:32px;line-height:1.35">Reg.nr i et felt som ser ut som skiltet.</span>
+    </div>
+    <div style="border-top:2px solid #8FB4E6;padding-top:28px;display:flex;flex-direction:column;gap:20px">
+      <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#8FB4E6">02</span>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><span style="padding:12px 18px;background:#F1EEE8;color:#141516;font-size:26px;font-weight:600">Service</span><span style="padding:12px 18px;border:2px solid #5A564F;font-size:26px">EU-kontroll</span><span style="padding:12px 18px;border:2px solid #5A564F;font-size:26px">Dekk</span></div>
+      <span style="font-size:32px;line-height:1.35">Velg hva det gjelder. Ingen fritekst nødvendig.</span>
+    </div>
+    <div style="border-top:2px solid #8FB4E6;padding-top:28px;display:flex;flex-direction:column;gap:20px">
+      <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#8FB4E6">03</span>
+      <span style="font-weight:800;font-size:48px;">Navn + telefon</span>
+      <span style="font-size:32px;line-height:1.35">Verkstedet ringer tilbake med tid og pris.</span>
+    </div>
+  </div>
+</section>
+
+<section data-label="Mobil" data-screen-label="08" data-speaker-notes="De fleste som søker etter verksted gjør det på mobilen. Vis at ring-knappen alltid er ett trykk unna." style="background:#F1EEE8;color:#141516;font-family:'Schibsted Grotesk',sans-serif;padding:90px 130px;display:grid;grid-template-columns:1fr 440px;gap:120px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:40px">
+    <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#6B675F">07 · Mobil</div>
+    <h2 style="margin:0;font-weight:700;font-size:120px;line-height:1.02">Bygget for tommelen.</h2>
+    <p style="margin:0;font-size:32px;line-height:1.45;color:#3B3934;max-width:820px">Samme innhold, samme rekkefølge. Store knapper, telefonnummer som ringer direkte og adresse som åpner kart.</p>
+  </div>
+  <div style="width:440px;height:900px;border:14px solid #141516;border-radius:56px;overflow:hidden;background:#F1EEE8">
+    <iframe src="Kjellemo Bil.dc.html" style="width:412px;height:872px;border:0"></iframe>
+  </div>
+</section>
+
+<section data-label="Neste steg" data-screen-label="09" data-speaker-notes="Avslutt med lenken. Kunden kan klikke rundt selv etter møtet." style="background:#141516;color:#F1EEE8;font-family:'Schibsted Grotesk',sans-serif;padding:110px 130px;display:flex;flex-direction:column;justify-content:space-between">
+  <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#A9A398">08 · Neste steg</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:60px">
+    <div style="border-top:2px solid #8FB4E6;padding-top:28px;display:flex;flex-direction:column;gap:14px"><span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#8FB4E6">Uke 1</span><span style="font-size:36px;line-height:1.3">Tilbakemelding på forslaget og fotografering på verkstedet.</span></div>
+    <div style="border-top:2px solid #8FB4E6;padding-top:28px;display:flex;flex-direction:column;gap:14px"><span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#8FB4E6">Uke 2–3</span><span style="font-size:36px;line-height:1.3">Tekster, bestillingsskjema og utvikling.</span></div>
+    <div style="border-top:2px solid #8FB4E6;padding-top:28px;display:flex;flex-direction:column;gap:14px"><span style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;color:#8FB4E6">Uke 4</span><span style="font-size:36px;line-height:1.3">Test og lansering på kjellemobil.no.</span></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:60px">
+    <h2 style="margin:0;font-weight:700;font-size:150px;line-height:1.02">Prøv den selv.</h2>
+    <a href="Kjellemo Bil.dc.html" target="_blank" style="padding:30px 44px;background:#1D4E89;color:#fff;font-weight:650;font-size:36px;display:flex;gap:20px;align-items:center">Åpne prototypen</a>
+  </div>
+</section>
+
+</x-import>
+</x-dc>
+</body>
+</html>

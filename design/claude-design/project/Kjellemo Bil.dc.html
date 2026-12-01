@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Kjellemo Bil – Bilverksted i Sørlandsparken</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap">
+<script src="./image-slot.js"></script>
+<style>
+html,body{margin:0;background:#F1EEE8;color:#141516;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#141516;text-decoration:none}
+a:hover{color:#1D4E89}
+input,select,button{font:inherit}
+::selection{background:#1D4E89;color:#fff}
+@keyframes kbPulse{0%{box-shadow:0 0 0 0 rgba(46,160,90,.55)}70%{box-shadow:0 0 0 8px rgba(46,160,90,0)}100%{box-shadow:0 0 0 0 rgba(46,160,90,0)}}
+</style>
+</helmet>
+
+<div style="font-family:'Schibsted Grotesk',sans-serif;min-height:100vh">
+
+<sc-if value="{{ showTopbar }}" hint-placeholder-val="{{ true }}">
+<div style="background:#141516;color:#D9D5CC;font-family:'Schibsted Grotesk',sans-serif;font-size:12.5px;letter-spacing:.02em">
+  <div style="max-width:1320px;margin:0 auto;padding:9px 28px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:8px;height:8px;border-radius:50%;background:{{ statusColor }}"></span>
+      <span style="white-space:nowrap">{{ statusText }}</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 28px">
+      <a href="https://maps.google.com/?q=Skibåsen 20J, 4636 Kristiansand" target="_blank" style="color:#D9D5CC;white-space:nowrap">Skibåsen 20J, Sørlandsparken</a>
+      <a href="mailto:post@kjellemobil.no" style="color:#D9D5CC">post@kjellemobil.no</a>
+      <a href="tel:38044515" style="color:#fff;font-weight:600;white-space:nowrap">38 04 45 15</a>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<header style="position:sticky;top:0;z-index:20;background:rgba(241,238,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid #DCD7CD">
+  <div style="max-width:1320px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+    <a href="#" onClick="{{ goTop }}" aria-label="Kjellemo autorisert bilverksted" style="display:flex;align-items:center">
+      <img src="assets/logo-kjellemo-gra.png" alt="Kjellemo autorisert bilverksted" style="height:62px;width:auto;display:block">
+    </a>
+    <nav style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+      <a href="#tjenester" onClick="{{ goTjenester }}" style="padding:9px 14px;font-size:15px;font-weight:500">Tjenester</a>
+      <a href="#om" onClick="{{ goOm }}" style="padding:9px 14px;font-size:15px;font-weight:500">Om oss</a>
+      <a href="#kontakt" onClick="{{ goKontakt }}" style="padding:9px 14px;font-size:15px;font-weight:500">Kontakt</a>
+      <a href="#bestill" onClick="{{ goBestill }}" style="margin-left:8px;padding:11px 20px;background:#141516;color:#F1EEE8;font-size:15px;font-weight:600;border-radius:2px" style-hover="background:#1D4E89;color:#fff">Bestill time</a>
+    </nav>
+  </div>
+</header>
+
+<section style="position:relative;background:#1A1D20;color:#F4F2EE;overflow:hidden;min-height:min(86vh,780px);display:flex;align-items:center" onMouseEnter="{{ pauseSlides }}" onMouseLeave="{{ playSlides }}">
+  <sc-if value="{{ showHeroImage }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0">
+      <sc-for list="{{ slides }}" as="sl" hint-placeholder-count="4">
+        <div style="position:absolute;inset:0;opacity:{{ sl.op }};transition:opacity 1.2s ease;pointer-events:{{ sl.pe }}">
+          <div style="position:absolute;inset:0;transform:scale({{ sl.sc }});transition:transform 7s ease-out">
+            <image-slot id="{{ sl.id }}" shape="rect" src="{{ sl.src }}" placeholder="{{ sl.ph }}"></image-slot>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,23,26,.94) 0%,rgba(20,23,26,.82) 34%,rgba(20,23,26,.35) 62%,rgba(20,23,26,.15) 100%)"></div>
+  <div style="position:absolute;inset:auto 0 0 0;height:40%;pointer-events:none;background:linear-gradient(0deg,rgba(20,23,26,.7),transparent)"></div>
+
+  <div style="position:relative;z-index:1;width:100%;max-width:1320px;margin:0 auto;padding:clamp(72px,9vw,128px) 28px clamp(96px,10vw,140px);pointer-events:none">
+    <div style="max-width:640px;pointer-events:auto">
+      
+      <h1 style="margin:0;font-weight:700;font-size:clamp(48px,6.4vw,96px);line-height:1;letter-spacing:-.01em;text-wrap:balance;color:#fff">Vi fikser bilen.<br>Du får lånebil.</h1>
+      <p style="margin:28px 0 0;max-width:520px;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:#DADDE0;text-wrap:pretty">Service, reparasjon og EU-kontroll på de fleste bilmerker. Fabrikkgarantien gjelder fortsatt, og du kjører gratis lånebil mens vi jobber.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:36px">
+        <a href="#bestill" onClick="{{ goBestill }}" style="white-space:nowrap;padding:18px 28px;background:#F4F2EE;color:#141516;font-weight:650;font-size:17px;border-radius:2px" style-hover="background:#8FB4E6;color:#141516">Bestill time</a>
+        <a href="tel:38044515" style="white-space:nowrap;padding:18px 28px;border:1.5px solid rgba(244,242,238,.6);color:#F4F2EE;font-weight:600;font-size:17px;border-radius:2px" style-hover="background:rgba(244,242,238,.12);color:#fff">Ring 38 04 45 15</a>
+      </div>
+    </div>
+  </div>
+
+  
+</section>
+
+<section style="background:#141516;color:#F1EEE8">
+  <div style="max-width:1320px;margin:0 auto;padding:18px 28px;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:15.5px;font-weight:500">
+    <sc-for list="{{ perks }}" as="p" hint-placeholder-count="4">
+      <span style="white-space:nowrap">{{ p.t }}</span>
+    </sc-for>
+  </div>
+</section>
+
+<section id="tjenester" style="background:#E7E3DB;border-top:1px solid #DCD7CD;border-bottom:1px solid #DCD7CD">
+  <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,112px) 28px;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+                <h2 style="margin:0;font-weight:700;font-size:clamp(40px,5.4vw,72px);line-height:1.02;letter-spacing:-.02em;max-width:760px;text-wrap:balance">Hva trenger bilen din?</h2>
+      </div>
+      <p style="margin:0;max-width:380px;font-size:17px;line-height:1.5;color:#3B3934">Elbil, hybrid, bensin og diesel. Vi har verktøy og opplæring for alle typer, og jobber på de fleste bilmerker.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0;background:#FBFAF7;border:1px solid #DCD7CD">
+      <div style="border-right:1px solid #DCD7CD;display:flex;flex-direction:column">
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="9">
+          <button onClick="{{ s.open }}" style="display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:18px 24px;border:0;border-bottom:1px solid #E2DDD3;border-left:4px solid {{ s.mark }};background:{{ s.rowBg }};font-family:'Schibsted Grotesk',sans-serif;cursor:pointer" style-hover="background:#F1EEE8">
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+              <span style="font-weight:700;font-size:18px;color:#141516">{{ s.t }}</span>
+              <span style="font-size:13.5px;color:#6B675F">{{ s.short }}</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-direction:column;min-width:0">
+        
+        <div style="padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:26px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            
+            <h3 style="margin:0;font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-.015em">{{ cur.t }}</h3>
+            <p style="margin:0;font-size:17px;line-height:1.6;color:#3B3934;max-width:640px;text-wrap:pretty">{{ cur.d }}</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span style="font-size:14px;font-weight:700">Dette gjør vi</span>
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ cur.incl }}" as="it" hint-placeholder-count="4">
+                  <span style="padding:9px 0;border-bottom:1px solid #E2DDD3;font-size:15px;color:#3B3934">{{ it }}</span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;background:#F1EEE8;padding:20px">
+              <span style="font-size:14px;font-weight:700;color:#1D4E89">Hvorfor det er viktig</span>
+              <p style="margin:0;font-size:15px;line-height:1.6;color:#3B3934;text-wrap:pretty">{{ cur.why }}</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-top:22px;border-top:1px solid #E2DDD3">
+            <button onClick="{{ cur.book }}" style="padding:15px 24px;border:0;background:#141516;color:#F1EEE8;font-family:'Schibsted Grotesk',sans-serif;font-weight:600;font-size:16px;border-radius:2px;cursor:pointer;white-space:nowrap" style-hover="background:#1D4E89">Bestill {{ cur.k }}</button>
+            <span style="font-size:14.5px;color:#5A564F;white-space:nowrap">{{ cur.time }} · Gratis lånebil</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="margin:0;font-size:15px;color:#5A564F">Vi bruker anerkjente kvalitetsdeler, eller originaldeler hvis du ønsker det. Ett års garanti på deler og arbeid.</p>
+  </div>
+</section>
+
+<section id="om" style="background:#141516;color:#F1EEE8">
+  <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(40px,6vw,96px)">
+    <div>
+            <h2 style="margin:0;font-weight:700;font-size:clamp(40px,5vw,72px);line-height:1.02;text-wrap:balance">Lokalt verksted. Kjede i ryggen.</h2>
+      <p style="margin:28px 0 0;max-width:500px;font-size:18px;line-height:1.55;color:#C9C4BA;text-wrap:pretty">Vi er et uavhengig verksted i Sørlandsparken og en del av BilXtra-kjeden. Det betyr korte beslutningsveier og folk du kan snakke med, med tilgang til deler, verktøy og opplæring fra en stor kjede.</p>
+      <p style="margin:18px 0 0;max-width:500px;font-size:18px;line-height:1.55;color:#C9C4BA;text-wrap:pretty">Vi er godkjent av Statens vegvesen for EU-kontroll, og har gode omtaler på Mittanbud.</p>
+    </div>
+    <figure style="margin:0;display:flex;flex-direction:column;gap:12px">
+      <img src="assets/verksted-fasade.png" alt="Verkstedet i Skibåsen 20J" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
+      <figcaption style="font-size:14px;color:#A9A398">Verkstedet i Skibåsen 20J. Inngang til kundemottak ved siden av BilXtra-skiltet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="bestill" style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,88px)">
+  <div>
+    <h2 style="margin:0;font-weight:700;font-size:clamp(44px,6vw,84px);line-height:1.02">Bestill time</h2>
+    <p style="margin:24px 0 0;max-width:420px;font-size:17px;line-height:1.55;color:#5A564F">Fyll inn reg.nr og hva du trenger, så ringer vi deg tilbake med tid og pris. Haster det? Ring oss direkte.</p>
+    <a href="tel:38044515" style="display:inline-flex;margin-top:28px;font-weight:800;font-size:clamp(32px,3.6vw,48px);letter-spacing:.01em;border-bottom:3px solid #1D4E89;padding-bottom:4px">38 04 45 15</a>
+    <div style="margin-top:14px;font-family:'Schibsted Grotesk',sans-serif;font-size:13px;color:#6B675F">Man–fre 08:00–16:00</div>
+  </div>
+
+  <div style="background:#FBFAF7;border:1px solid #DCD7CD;padding:clamp(24px,3vw,40px)">
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <label style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:12px;color:#6B675F">Registreringsnummer</span>
+          <div style="display:flex;align-items:stretch;border:2px solid #141516;border-radius:6px;overflow:hidden;max-width:320px;background:#fff">
+            <div style="background:#1F4FA8;color:#fff;width:40px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;font-weight:700;font-size:15px">N</div>
+            <input value="{{ plate }}" onInput="{{ onPlate }}" placeholder="AB 12345" maxlength="8" style="flex:1;min-width:0;border:0;outline:0;padding:12px 16px;font-weight:700;font-size:30px;background:transparent;color:#141516">
+          </div>
+        </label>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:12px;color:#6B675F">Hva gjelder det?</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ chips }}" as="c" hint-placeholder-count="9">
+              <button onClick="{{ c.toggle }}" style="white-space:nowrap;padding:10px 14px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-size:14.5px;font-weight:550;border-radius:2px;cursor:pointer">{{ c.t }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:12px;color:#6B675F">Navn</span>
+            <input value="{{ name }}" onInput="{{ onName }}" style="border:0;border-bottom:1.5px solid #141516;padding:10px 0;font-size:18px;background:transparent;outline:0">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:12px;color:#6B675F">Telefon</span>
+            <input value="{{ phone }}" onInput="{{ onPhone }}" inputmode="tel" style="border:0;border-bottom:1.5px solid #141516;padding:10px 0;font-size:18px;background:transparent;outline:0">
+          </label>
+        </div>
+        <label style="display:flex;gap:12px;align-items:center;font-size:15px;color:#3B3934;cursor:pointer">
+          <input type="checkbox" checked="{{ loaner }}" onChange="{{ toggleLoaner }}" style="width:18px;height:18px;accent-color:#1D4E89">
+          Jeg ønsker gratis lånebil
+        </label>
+        <button onClick="{{ submit }}" style="padding:18px 24px;background:{{ submitBg }};color:#fff;border:0;font-weight:650;font-size:17px;border-radius:2px;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+          <span>{{ submitLabel }}</span>
+        </button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;min-height:360px;justify-content:center">
+        <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:12px;color:#2E8A52">Forespørsel sendt</span>
+        <div style="font-weight:700;font-size:48px;line-height:.95">Takk, {{ firstName }}.</div>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:#3B3934;max-width:420px">Vi ringer deg på {{ phone }} innen én arbeidsdag for å avtale tid for {{ plateUpper }}.</p>
+        <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:13.5px;color:#5A564F;line-height:1.7">{{ summary }}</div>
+        <button onClick="{{ reset }}" style="align-self:flex-start;margin-top:10px;padding:12px 18px;border:1.5px solid #141516;background:transparent;font-weight:600;font-size:15px;border-radius:2px;cursor:pointer">Ny bestilling</button>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<section id="kontakt" style="border-top:1.5px solid #141516">
+  <div style="max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,96px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:40px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:12px;color:#6B675F">Besøk oss</span>
+      <a href="https://maps.google.com/?q=Skibåsen 20J, 4636 Kristiansand" target="_blank" style="font-size:22px;font-weight:650;line-height:1.3">Skibåsen 20J<br>4636 Kristiansand S</a>
+      <span style="font-size:15px;color:#5A564F">I Sørlandsparken, rett ved E18.</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:12px;color:#6B675F">Åpningstider</span>
+      <span style="font-size:22px;font-weight:650;line-height:1.3">Man–fre<br>08:00–16:00</span>
+      <span style="font-size:15px;color:#5A564F">Lørdag og søndag stengt.</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:'Schibsted Grotesk',sans-serif;font-size:12px;color:#6B675F">Kontakt</span>
+      <a href="tel:38044515" style="font-size:22px;font-weight:650">38 04 45 15</a>
+      <a href="mailto:post@kjellemobil.no" style="font-size:18px;font-weight:500">post@kjellemobil.no</a>
+      <a href="https://www.facebook.com/kjellemo/" target="_blank" style="font-size:15px;color:#5A564F">Facebook</a>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#141516;color:#A9A398;font-family:'Schibsted Grotesk',sans-serif;font-size:12.5px">
+  <div style="max-width:1320px;margin:0 auto;padding:22px 28px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between">
+    <span style="white-space:nowrap">KjellemoBil AS · Org.nr 989 261 762</span>
+    <span style="white-space:nowrap">Del av BilXtra-kjeden</span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showTopbar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;showHeroImage&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+class Component extends DCLogic {
+  state = { plate: '', name: '', phone: '', picked: [], loaner: true, sent: false, tried: false, svc: 0, fuel: 'alle', slide: 0, paused: false };
+  componentDidMount() {
+    this.timer = setInterval(() => { if (!this.state.paused) this.setState(s => ({ slide: (s.slide + 1) % 1 })); }, 5000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  go(id) {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
+  }
+  nav(id) { return (e) => { e && e.preventDefault(); this.go(id); }; }
+  toggle(t) {
+    this.setState(s => ({ picked: s.picked.includes(t) ? s.picked.filter(x => x !== t) : [...s.picked, t] }));
+  }
+  status() {
+    const d = new Date(), day = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
+    const wk = day >= 1 && day <= 5;
+    if (wk && h >= 8 && h < 16) return ['Åpent nå · stenger 16:00', '#3CB46E'];
+    if (wk && h < 8) return ['Stengt · åpner i dag 08:00', '#C9A227'];
+    return ['Stengt · åpner ' + (day === 5 || day === 6 ? 'mandag' : 'i morgen') + ' 08:00', '#C9A227'];
+  }
+  renderVals() {
+    const s = this.state;
+    const services = [
+      { t: 'Service', short: 'Etter fabrikkens program', k: 'service', f: ['el','hybrid','fossil'], price: 'Fast pris', time: '2–4 timer', d: 'Vi følger produsentens serviceprogram for din bil, enten den går på strøm, bensin eller diesel. Alt føres i den digitale serviceboken.', incl: ['Olje og filtre (bensin, diesel, hybrid)', 'Batteri- og ladetest (elbil, hybrid)', 'Bremser og bremsevæske', 'Kupéfilter og væsker', 'Programvareoppdatering'], why: 'Service etter programmet holder nybilgarantien gyldig. Små feil blir funnet før de blir dyre, og bilen beholder verdien bedre ved salg.', ph: 'Bilde: mekaniker ved bil på løftebukk' },
+      { t: 'EU-kontroll (PKK)', short: 'Godkjent av Statens vegvesen', k: 'EU-kontroll', f: ['el','hybrid','fossil'], price: 'Fast pris', time: 'ca. 1 time', d: 'Vi er godkjent kontrollorgan og gjør hele kontrollen her. Finner vi feil, får du pris med en gang og kan få det rettet mens bilen står inne.', incl: ['Bremser og styring', 'Lys og signal', 'Hjuloppheng og understell', 'Utslipp og eksos', 'Melding direkte til Vegvesenet'], why: 'EU-kontroll er lovpålagt hvert andre år. Uten godkjent kontroll kan bilen bli avskiltet.', ph: 'Bilde: bil på kontrollbukk' },
+      { t: 'Reparasjon', short: 'Motor, girkasse, bremser', k: 'reparasjon', f: ['el','hybrid','fossil'], price: 'Pris før start', time: 'Etter avtale', d: 'Reparasjoner på de fleste bilmerker. Du får pris før vi starter, og vi ringer deg før vi gjør noe ekstra.', incl: ['Motor og girkasse', 'Clutch og drivverk', 'Bremser og eksos', 'Understell og støtdempere', 'Elektriske feil'], why: 'En feil som får utvikle seg blir nesten alltid dyrere. Ett års garanti på deler og arbeid gir deg trygghet etterpå.', ph: 'Bilde: reparasjon under bilen' },
+      { t: 'Feilsøking', short: 'Varsellampe på?', k: 'feilsøking', f: ['el','hybrid','fossil'], price: 'Fra fast pris', time: '1–2 timer', d: 'Vi kobler oss til bilens datasystem, leser feilkoder og tester sensorer for å finne den faktiske årsaken.', incl: ['Avlesning av feilkoder', 'Test av sensorer og elektronikk', 'Prøvekjøring', 'Forklaring og pristilbud'], why: 'En varsellampe kan bety alt fra en løs sensor til en alvorlig motorfeil. Riktig diagnose betyr at du bare betaler for det som må gjøres.', ph: 'Bilde: diagnoseverktøy koblet til bil' },
+      { t: 'Klimaanlegg', short: 'Service og påfylling', k: 'klimaservice', f: ['el','hybrid','fossil'], price: 'Fast pris', time: 'ca. 1 time', d: 'Vi tømmer anlegget, tester for lekkasjer og fyller nytt kjølemiddel og olje.', incl: ['Lekkasjetest', 'Nytt kjølemiddel', 'Bytte av kupéfilter', 'Rens av fordamper ved behov'], why: 'Anlegget mister kjølemiddel over tid. Et godt klimaanlegg holder rutene fri for dugg om vinteren, og det handler om sikt.', ph: 'Bilde: AC-service' },
+      { t: '4-hjulskontroll', short: 'Hjulstilling med laser', k: '4-hjulskontroll', f: ['el','hybrid','fossil'], price: 'Fast pris', time: 'ca. 1 time', d: 'Vi måler og justerer hjulstillingen slik at hjulene står etter fabrikkens verdier.', incl: ['Måling av alle fire hjul', 'Justering av spissing og camber', 'Utskrift før og etter'], why: 'Feil hjulstilling sliter dekkene ujevnt og får bilen til å trekke. Anbefales etter dekkskift eller kantsteinsmell.', ph: 'Bilde: hjulstillingsutstyr' },
+      { t: 'Dekk og dekkhotell', short: 'Hjulskift og lagring', k: 'dekkskift', f: ['el','hybrid','fossil'], price: 'Fast pris', time: '30 min', d: 'Hjulskift, nye dekk og avbalansering. Dekkene dine kan oppbevares hos oss mellom sesongene.', incl: ['Hjulskift og avbalansering', 'Kontroll av mønsterdybde', 'Nye dekk på bestilling', 'Vask og lagring'], why: 'Dekkene er bilens eneste kontakt med veien. Riktige dekk og nok mønster gir kortere bremselengde på vinterføre.', ph: 'Bilde: dekkhotell' },
+      { t: 'Montering av utstyr', short: 'Hengerfeste, lys, lader', k: 'montering', f: ['el','hybrid','fossil'], price: 'Pris før start', time: 'Etter avtale', d: 'Tilbehør monteres etter produsentens anvisning, også på elbil.', incl: ['Hengerfeste', 'Takstativ', 'Ekstralys', 'Ladeutstyr'], why: 'Feil montering kan påvirke bilens elektronikk og garanti. Riktig montert fungerer utstyret trygt i mange år.', ph: 'Bilde: montering av hengerfeste' },
+      { t: 'Bilpleie og kupérens', short: 'Vask, polering, interiør', k: 'bilpleie', f: ['el','hybrid','fossil'], price: 'Fast pris', time: '2–3 timer', d: 'Utvendig vask og polering, og grundig rens av seter, tepper og flater inne.', incl: ['Utvendig vask', 'Polering og lakkbeskyttelse', 'Rens av seter og tepper', 'Rens av vinduer innvendig'], why: 'Ren lakk tåler vinter og veisalt bedre, og et rent interiør gir høyere pris ved salg.', ph: 'Bilde: rens av interiør' }
+    ];
+    const chipKey = ['Service','EU-kontroll','Reparasjon','Feilsøking','Klimaanlegg','4-hjulskontroll','Dekk','Montering','Bilpleie'];
+    const [statusText, statusColor] = this.status();
+    const ready = s.plate.trim().length >= 4 && s.phone.trim().length >= 8 && s.name.trim();
+    return {
+      showTopbar: this.props.showTopbar ?? true,
+      showHeroImage: this.props.showHeroImage ?? true,
+      slides: [
+        { id: 'hero-mekaniker', src: 'assets/mekaniker.png', ph: 'Mekaniker' },
+      ].map((x, i) => ({ ...x, op: i === s.slide ? 1 : 0, pe: i === s.slide ? 'auto' : 'none', sc: i === s.slide ? 1.06 : 1, bar: i === s.slide ? '#1D4E89' : '#CFC9BD', heroBar: i === s.slide ? '#F4F2EE' : 'rgba(244,242,238,.3)', go: () => this.setState({ slide: i }) })),
+      slideNo: String(s.slide + 1).padStart(2, '0') + ' / 05',
+      slideCaption: ['Service på verkstedet', 'Skibåsen 20J, Sørlandsparken', 'BMW · service etter fabrikkens program', 'Elbil og hybrid · service og reparasjon', 'Mercedes og andre merker · garantien beholdes'][s.slide],
+      pauseSlides: () => this.setState({ paused: true }),
+      playSlides: () => this.setState({ paused: false }),
+      statusText, statusColor,
+      goTop: (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      goTjenester: this.nav('tjenester'), goOm: this.nav('om'), goKontakt: this.nav('kontakt'), goBestill: this.nav('bestill'),
+      perks: [{ t: 'Fabrikkgarantien beholdes' }, { t: 'Gratis lånebil' }, { t: 'Veihjelp i 12 måneder' }, { t: '1 års garanti på deler og arbeid' }],
+      services: services.map((x, i) => {
+        const on = i === s.svc;
+        return { ...x, open: () => this.setState({ svc: i }), mark: on ? '#1D4E89' : 'transparent', rowBg: on ? '#F1EEE8' : 'transparent', op: s.fuel === 'alle' || x.f.includes(s.fuel) ? 1 : .4 };
+      }),
+      cur: (() => { const x = services[s.svc] || services[0]; const T = { el: { t: 'ELBIL', bg: '#1D4E89' }, hybrid: { t: 'HYBRID', bg: '#3E6E5A' }, fossil: { t: 'BENSIN / DIESEL', bg: '#3E4246' } }; return { ...x, img: 'tjeneste-' + ((s.svc || 0) + 1), tags: x.f.map(k => T[k]), book: () => { const key = chipKey[s.svc || 0]; if (!s.picked.includes(key)) this.toggle(key); this.go('bestill'); } }; })(),
+      fuels: [['alle','Alle'],['el','Elbil'],['hybrid','Hybrid'],['fossil','Bensin / diesel']].map(([k, t]) => ({ t, pick: () => this.setState({ fuel: k }), bg: s.fuel === k ? '#141516' : 'transparent', fg: s.fuel === k ? '#F1EEE8' : '#141516' })),
+      proofs: [
+        { t: 'BilXtra-verksted', d: 'Del av en landsdekkende kjede av frittstående verksteder.', k: 'Kjede' },
+        { t: 'Godkjent kontrollorgan', d: 'Godkjent av Statens vegvesen for periodisk kjøretøykontroll.', k: 'PKK' },
+        { t: 'Topprangert på Mittanbud', d: 'Høye vurderinger fra kunder som har brukt oss.', k: 'Omtaler' }
+      ],
+      chips: chipKey.map((k) => {
+        const on = s.picked.includes(k);
+        return { t: k, toggle: () => this.toggle(k), bg: on ? '#141516' : 'transparent', fg: on ? '#F1EEE8' : '#141516', border: on ? '#141516' : '#CFC9BD' };
+      }),
+      plate: s.plate, name: s.name, phone: s.phone, loaner: s.loaner,
+      onPlate: e => this.setState({ plate: e.target.value.toUpperCase() }),
+      onName: e => this.setState({ name: e.target.value }),
+      onPhone: e => this.setState({ phone: e.target.value }),
+      toggleLoaner: () => this.setState({ loaner: !s.loaner }),
+      submitBg: ready ? '#1D4E89' : '#8A857B',
+      submitLabel: ready ? 'Send forespørsel' : (s.tried ? 'Fyll inn reg.nr, navn og telefon' : 'Send forespørsel'),
+      submit: () => ready ? this.setState({ sent: true }) : this.setState({ tried: true }),
+      notSent: !s.sent, sent: s.sent,
+      firstName: s.name.trim().split(' ')[0],
+      plateUpper: s.plate.toUpperCase(),
+      summary: (s.picked.length ? s.picked.join(' · ') : 'Ikke spesifisert') + (s.loaner ? ' · Lånebil ønsket' : ''),
+      reset: () => this.setState({ sent: false, tried: false, picked: [], plate: '', name: '', phone: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

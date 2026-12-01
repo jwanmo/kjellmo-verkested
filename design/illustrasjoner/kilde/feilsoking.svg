@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024">
+<ellipse cx="440" cy="800" rx="180" ry="14" fill="#DCE8FA"/>
+<g transform="rotate(-8 440 600)">
+  <rect x="290" y="430" width="300" height="360" rx="34" fill="#1B2F5E"/>
+  <rect x="314" y="460" width="252" height="270" rx="16" fill="#FFFFFF"/>
+  <polyline points="330,610 380,610 405,550 440,680 470,580 495,610 550,610" fill="none" stroke="#2B7FFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="440" cy="760" r="12" fill="#B7D2F7"/>
+  <rect x="340" y="490" width="110" height="18" rx="9" fill="#FCE6E6"/><circle cx="352" cy="499" r="8" fill="#E5484D"/>
+</g>
+<path d="M590 640 C 660 640 650 760 760 760" fill="none" stroke="#1B2F5E" stroke-width="12" stroke-linecap="round"/>
+<g transform="translate(600 360) rotate(-30)">
+  <circle r="74" fill="#EAF3FF" stroke="#2B7FFF" stroke-width="20"/>
+  <rect x="-16" y="80" width="32" height="120" rx="16" fill="#2B7FFF"/>
+</g>
+<g transform="translate(700,480) scale(1.0)">
+  <ellipse cx="230" cy="318" rx="270" ry="16" fill="#DCE8FA"/>
+  <rect x="32" y="262" width="76" height="48" rx="14" fill="#1B2F5E"/>
+  <rect x="352" y="262" width="76" height="48" rx="14" fill="#1B2F5E"/>
+  <ellipse cx="-4" cy="104" rx="30" ry="17" fill="#B7D2F7"/>
+  <ellipse cx="464" cy="104" rx="30" ry="17" fill="#B7D2F7"/>
+  <path d="M78 124 L128 26 Q140 4 166 4 L294 4 Q320 4 332 26 L382 124 Z" fill="#F4F8FE" stroke="#B7D2F7" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M112 118 L150 40 Q157 26 174 26 L286 26 Q303 26 310 40 L348 118 Z" fill="#FFFFFF"/>
+  <rect x="0" y="110" width="460" height="168" rx="58" fill="#E3EEFC" stroke="#B7D2F7" stroke-width="8"/>
+  <circle cx="112" cy="182" r="21" fill="#1B2F5E"/>
+  <circle cx="348" cy="182" r="21" fill="#1B2F5E"/>
+  <path d="M164 226 Q230 252 296 226" fill="none" stroke="#1B2F5E" stroke-width="8" stroke-linecap="round"/>
+  <rect x="38" y="232" width="72" height="22" rx="11" fill="#A9C8F5"/>
+  <rect x="350" y="232" width="72" height="22" rx="11" fill="#A9C8F5"/>
+  
+</g><g stroke="#2B7FFF" stroke-width="12" stroke-linecap="round">
+  <line x1="1170" y1="350" x2="1198" y2="300"/>
+  <line x1="1192" y1="372" x2="1242" y2="346"/>
+  <line x1="1196" y1="402" x2="1242" y2="410"/></g></svg>

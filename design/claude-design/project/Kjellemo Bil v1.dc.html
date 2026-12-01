@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Kjellemo Bil – Bilverksted i Sørlandsparken</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<script src="./image-slot.js"></script>
+<style>
+html,body{margin:0;background:#F1EEE8;color:#141516;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#141516;text-decoration:none}
+a:hover{color:#E2551B}
+input,select,button{font:inherit}
+::selection{background:#E2551B;color:#fff}
+@keyframes kbPulse{0%{box-shadow:0 0 0 0 rgba(46,160,90,.55)}70%{box-shadow:0 0 0 8px rgba(46,160,90,0)}100%{box-shadow:0 0 0 0 rgba(46,160,90,0)}}
+</style>
+</helmet>
+
+<div style="font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 100;min-height:100vh">
+
+<sc-if value="{{ showTopbar }}" hint-placeholder-val="{{ true }}">
+<div style="background:#141516;color:#D9D5CC;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.02em">
+  <div style="max-width:1320px;margin:0 auto;padding:9px 28px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:8px;height:8px;border-radius:50%;background:{{ statusColor }};animation:kbPulse 2s infinite"></span>
+      <span>{{ statusText }}</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 28px">
+      <a href="https://maps.google.com/?q=Skibåsen 20J, 4636 Kristiansand" target="_blank" style="color:#D9D5CC">Skibåsen 20J, Sørlandsparken</a>
+      <a href="mailto:post@kjellemobil.no" style="color:#D9D5CC">post@kjellemobil.no</a>
+      <a href="tel:38044515" style="color:#fff;font-weight:600">38 04 45 15</a>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<header style="position:sticky;top:0;z-index:20;background:rgba(241,238,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid #DCD7CD">
+  <div style="max-width:1320px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+    <a href="#" onClick="{{ goTop }}" style="display:inline-flex;flex-direction:column;align-items:stretch;gap:3px;color:#5A5D61" style-hover="color:#5A5D61">
+      <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:32px;line-height:.9;font-variation-settings:'wdth' 112;letter-spacing:-.005em;white-space:nowrap">KJE<svg viewBox="0 0 84 72" style="height:.715em;width:.83em;margin:0 .02em 0 -.02em;fill:currentColor"><polygon points="20,0 37,0 17,72 0,72"></polygon><polygon points="47,0 64,0 44,72 27,72"></polygon><polygon points="0,72 4,58 84,58 80,72"></polygon></svg>EMO</span>
+      <span style="display:flex;align-items:flex-end;gap:3px;margin-left:2px">
+        <span style="background:#5A5D61;color:#F1EEE8;padding:2px 6px 1px;font-family:'Archivo',sans-serif;font-weight:700;font-size:8px;letter-spacing:.06em;line-height:1.1;font-variation-settings:'wdth' 110;transform:skewX(-18deg)"><span style="display: block; transform: skewX(18deg); text-transform: none">AUTORISERT</span></span>
+        <span style="flex:1;background:#5A5D61;color:#F1EEE8;padding:3px 6px 2px;text-align:right;font-family:'Archivo',sans-serif;font-weight:700;font-size:8px;letter-spacing:.06em;line-height:1.1;font-variation-settings:'wdth' 110;transform:skewX(-18deg)"><span style="display:block;transform:skewX(18deg)">BILVERKSTED</span></span>
+      </span>
+    </a>
+    <nav style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+      <a href="#tjenester" onClick="{{ goTjenester }}" style="padding:9px 14px;font-size:15px;font-weight:500">Tjenester</a>
+      <a href="#om" onClick="{{ goOm }}" style="padding:9px 14px;font-size:15px;font-weight:500">Om oss</a>
+      <a href="#kontakt" onClick="{{ goKontakt }}" style="padding:9px 14px;font-size:15px;font-weight:500">Kontakt</a>
+      <a href="#bestill" onClick="{{ goBestill }}" style="margin-left:8px;padding:11px 20px;background:#141516;color:#F1EEE8;font-size:15px;font-weight:600;border-radius:2px" style-hover="background:#E2551B;color:#fff">Bestill time</a>
+    </nav>
+  </div>
+</header>
+
+<section style="max-width:1320px;margin:0 auto;padding:clamp(40px,6vw,88px) 28px clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(32px,5vw,72px);align-items:end">
+  <div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6B675F;display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px">
+      <span>BilXtra-verksted</span><span style="color:#C2BCB0">/</span><span>Sørlandsparken</span><span style="color:#C2BCB0">/</span><span>Kristiansand S</span>
+    </div>
+    <h1 style="margin:0;font-weight:850;font-variation-settings:'wdth' 68;text-transform:uppercase;font-size:clamp(48px,6.8vw,104px);line-height:1;letter-spacing:0;text-wrap:balance">Vi fikser bilen. <span style="display:block;color:#E2551B">Du får lånebil.</span></h1>
+    <p style="margin:32px 0 0;max-width:520px;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:#3B3934;text-wrap:pretty">Service, reparasjon og EU-kontroll på de fleste bilmerker. Fabrikkgarantien gjelder fortsatt, og du kjører gratis lånebil mens vi jobber.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:36px">
+      <a href="#bestill" onClick="{{ goBestill }}" style="padding:18px 28px;background:#E2551B;color:#fff;font-weight:650;font-size:17px;border-radius:2px;display:flex;align-items:center;gap:12px" style-hover="background:#141516;color:#fff">Bestill time <span style="font-family:'IBM Plex Mono',monospace">→</span></a>
+      <a href="tel:38044515" style="padding:18px 28px;border:1.5px solid #141516;font-weight:600;font-size:17px;border-radius:2px;display:flex;align-items:center;gap:12px" style-hover="background:#141516;color:#F1EEE8">Ring 38 04 45 15</a>
+    </div>
+  </div>
+  <sc-if value="{{ showHeroImage }}" hint-placeholder-val="{{ true }}">
+  <div style="width:100%;max-width:520px;justify-self:end;display:flex;flex-direction:column;gap:14px" onMouseEnter="{{ pauseSlides }}" onMouseLeave="{{ playSlides }}">
+    <div style="position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;background:#DCD7CD">
+      <sc-for list="{{ slides }}" as="sl" hint-placeholder-count="3">
+        <div style="position:absolute;inset:0;opacity:{{ sl.op }};transition:opacity .9s ease;pointer-events:{{ sl.pe }}">
+          <div style="position:absolute;inset:0;transform:scale({{ sl.sc }});transition:transform 6s ease-out">
+            <image-slot id="{{ sl.id }}" shape="rect" src="{{ sl.src }}" placeholder="{{ sl.ph }}"></image-slot>
+          </div>
+        </div>
+      </sc-for>
+      <div style="position:absolute;left:0;bottom:0;background:#141516;color:#F1EEE8;padding:12px 16px;display:flex;gap:12px;align-items:center;pointer-events:none">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#A9A398">{{ slideNo }}</span>
+        <span style="font-weight:700;font-size:15px">{{ slideCaption }}</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <sc-for list="{{ slides }}" as="sl" hint-placeholder-count="4">
+        <button onClick="{{ sl.go }}" style="height:22px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center">
+          <span style="display:block;width:100%;height:3px;background:{{ sl.bar }}"></span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+</section>
+
+<section style="border-top:1px solid #DCD7CD;border-bottom:1px solid #DCD7CD;background:#F1EEE8">
+  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+    <sc-for list="{{ perks }}" as="p" hint-placeholder-count="4">
+      <div style="padding:30px 28px;border-left:1px solid #DCD7CD;display:flex;flex-direction:column;gap:10px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#E2551B">{{ p.n }}</span>
+        <span style="font-weight:700;font-size:20px;line-height:1.2">{{ p.t }}</span>
+        <span style="font-size:15px;line-height:1.5;color:#5A564F">{{ p.d }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="tjenester" style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) 28px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px">
+    <h2 style="margin:0;font-weight:850;font-variation-settings:'wdth' 68;text-transform:uppercase;font-size:clamp(44px,6vw,84px);line-height:.9;letter-spacing:-.01em">Tjenester</h2>
+    <p style="margin:0;max-width:440px;font-size:17px;line-height:1.5;color:#5A564F">Ett verksted for alt bilen trenger. Vi bruker anerkjente kvalitetsdeler, eller originaldeler hvis du ønsker det.</p>
+  </div>
+  <div style="border-top:1.5px solid #141516">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="9">
+      <div onClick="{{ s.pick }}" style="display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1fr) 40px;gap:20px;align-items:center;padding:24px 8px;border-bottom:1px solid #CFC9BD;cursor:pointer;transition:background .15s" style-hover="background:#E7E3DB">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#8A857B">{{ s.n }}</span>
+        <span style="font-weight:750;font-size:clamp(20px,2.2vw,28px);font-variation-settings:'wdth' 85;line-height:1.1">{{ s.t }}</span>
+        <span style="font-size:15.5px;line-height:1.45;color:#5A564F">{{ s.d }}</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:18px;color:#E2551B;text-align:right">→</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="om" style="background:#141516;color:#F1EEE8">
+  <div style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(40px,6vw,96px)">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#A9A398;margin-bottom:24px">Om oss</div>
+      <h2 style="margin:0;font-weight:850;font-variation-settings:'wdth' 68;text-transform:uppercase;font-size:clamp(40px,5vw,72px);line-height:.92;text-wrap:balance">Lokalt verksted. Kjede i ryggen.</h2>
+      <p style="margin:28px 0 0;max-width:500px;font-size:18px;line-height:1.55;color:#C9C4BA;text-wrap:pretty">Vi er et uavhengig verksted i Sørlandsparken og en del av BilXtra-kjeden. Det betyr korte beslutningsveier og folk du kan snakke med, med tilgang til deler, verktøy og opplæring fra en stor kjede.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr;align-content:end">
+      <sc-for list="{{ proofs }}" as="q" hint-placeholder-count="3">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:24px 0;border-top:1px solid #3A3A38;align-items:baseline">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-weight:700;font-size:21px">{{ q.t }}</span>
+            <span style="font-size:15px;color:#A9A398;line-height:1.45">{{ q.d }}</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#E2551B">{{ q.k }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="bestill" style="max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,88px)">
+  <div>
+    <h2 style="margin:0;font-weight:850;font-variation-settings:'wdth' 68;text-transform:uppercase;font-size:clamp(44px,6vw,84px);line-height:.9">Bestill time</h2>
+    <p style="margin:24px 0 0;max-width:420px;font-size:17px;line-height:1.55;color:#5A564F">Fyll inn reg.nr og hva du trenger, så ringer vi deg tilbake med tid og pris. Haster det? Ring oss direkte.</p>
+    <a href="tel:38044515" style="display:inline-flex;margin-top:28px;font-weight:800;font-size:clamp(32px,3.6vw,48px);font-variation-settings:'wdth' 75;letter-spacing:.01em;border-bottom:3px solid #E2551B;padding-bottom:4px">38 04 45 15</a>
+    <div style="margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6B675F">Man–fre 08:00–16:00</div>
+  </div>
+
+  <div style="background:#FBFAF7;border:1px solid #DCD7CD;padding:clamp(24px,3vw,40px)">
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <label style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B675F">Registreringsnummer</span>
+          <div style="display:flex;align-items:stretch;border:2px solid #141516;border-radius:6px;overflow:hidden;max-width:320px;background:#fff">
+            <div style="background:#1F4FA8;color:#fff;width:40px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;font-weight:700;font-size:15px">N</div>
+            <input value="{{ plate }}" onInput="{{ onPlate }}" placeholder="AB 12345" maxlength="8" style="flex:1;min-width:0;border:0;outline:0;padding:12px 16px;font-weight:700;font-size:30px;letter-spacing:.08em;font-variation-settings:'wdth' 90;text-transform:uppercase;background:transparent;color:#141516">
+          </div>
+        </label>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B675F">Hva gjelder det?</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ chips }}" as="c" hint-placeholder-count="9">
+              <button onClick="{{ c.toggle }}" style="padding:10px 14px;border:1.5px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-size:14.5px;font-weight:550;border-radius:2px;cursor:pointer">{{ c.t }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B675F">Navn</span>
+            <input value="{{ name }}" onInput="{{ onName }}" style="border:0;border-bottom:1.5px solid #141516;padding:10px 0;font-size:18px;background:transparent;outline:0">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B675F">Telefon</span>
+            <input value="{{ phone }}" onInput="{{ onPhone }}" inputmode="tel" style="border:0;border-bottom:1.5px solid #141516;padding:10px 0;font-size:18px;background:transparent;outline:0">
+          </label>
+        </div>
+        <label style="display:flex;gap:12px;align-items:center;font-size:15px;color:#3B3934;cursor:pointer">
+          <input type="checkbox" checked="{{ loaner }}" onChange="{{ toggleLoaner }}" style="width:18px;height:18px;accent-color:#E2551B">
+          Jeg ønsker gratis lånebil
+        </label>
+        <button onClick="{{ submit }}" style="padding:18px 24px;background:{{ submitBg }};color:#fff;border:0;font-weight:650;font-size:17px;border-radius:2px;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+          <span>{{ submitLabel }}</span><span style="font-family:'IBM Plex Mono',monospace">→</span>
+        </button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;min-height:360px;justify-content:center">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#2E8A52">Forespørsel sendt</span>
+        <div style="font-weight:850;font-variation-settings:'wdth' 70;text-transform:uppercase;font-size:48px;line-height:.95">Takk, {{ firstName }}.</div>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:#3B3934;max-width:420px">Vi ringer deg på {{ phone }} innen én arbeidsdag for å avtale tid for {{ plateUpper }}.</p>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:#5A564F;line-height:1.7">{{ summary }}</div>
+        <button onClick="{{ reset }}" style="align-self:flex-start;margin-top:10px;padding:12px 18px;border:1.5px solid #141516;background:transparent;font-weight:600;font-size:15px;border-radius:2px;cursor:pointer">Ny bestilling</button>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<section id="kontakt" style="border-top:1.5px solid #141516">
+  <div style="max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,96px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:40px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B675F">Besøk oss</span>
+      <a href="https://maps.google.com/?q=Skibåsen 20J, 4636 Kristiansand" target="_blank" style="font-size:22px;font-weight:650;line-height:1.3">Skibåsen 20J<br>4636 Kristiansand S</a>
+      <span style="font-size:15px;color:#5A564F">I Sørlandsparken, rett ved E18.</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B675F">Åpningstider</span>
+      <span style="font-size:22px;font-weight:650;line-height:1.3">Man–fre<br>08:00–16:00</span>
+      <span style="font-size:15px;color:#5A564F">Lørdag og søndag stengt.</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B675F">Kontakt</span>
+      <a href="tel:38044515" style="font-size:22px;font-weight:650">38 04 45 15</a>
+      <a href="mailto:post@kjellemobil.no" style="font-size:18px;font-weight:500">post@kjellemobil.no</a>
+      <a href="https://www.facebook.com/kjellemo/" target="_blank" style="font-size:15px;color:#5A564F">Facebook ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#141516;color:#A9A398;font-family:'IBM Plex Mono',monospace;font-size:12.5px">
+  <div style="max-width:1320px;margin:0 auto;padding:22px 28px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between">
+    <span>KjellemoBil AS · Org.nr 989 261 762</span>
+    <span>Del av BilXtra-kjeden</span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showTopbar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;showHeroImage&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+class Component extends DCLogic {
+  state = { plate: '', name: '', phone: '', picked: [], loaner: true, sent: false, tried: false, slide: 0, paused: false };
+  componentDidMount() {
+    this.timer = setInterval(() => { if (!this.state.paused) this.setState(s => ({ slide: (s.slide + 1) % 4 })); }, 5000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  go(id) {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
+  }
+  nav(id) { return (e) => { e && e.preventDefault(); this.go(id); }; }
+  toggle(t) {
+    this.setState(s => ({ picked: s.picked.includes(t) ? s.picked.filter(x => x !== t) : [...s.picked, t] }));
+  }
+  status() {
+    const d = new Date(), day = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
+    const wk = day >= 1 && day <= 5;
+    if (wk && h >= 8 && h < 16) return ['Åpent nå · stenger 16:00', '#3CB46E'];
+    if (wk && h < 8) return ['Stengt · åpner i dag 08:00', '#C9A227'];
+    return ['Stengt · åpner ' + (day === 5 || day === 6 ? 'mandag' : 'i morgen') + ' 08:00', '#C9A227'];
+  }
+  renderVals() {
+    const s = this.state;
+    const services = [
+      ['Service', 'Bensin, diesel, el og hybrid. Etter produsentens serviceprogram, så garantien holder.', 'Service'],
+      ['EU-kontroll (PKK)', 'Godkjent av Statens vegvesen. Finner vi feil, retter vi dem mens bilen står her.', 'EU-kontroll'],
+      ['Reparasjon', 'Alle typer reparasjoner på de fleste bilmerker, med ett års garanti.', 'Reparasjon'],
+      ['Feilsøking', 'Lyser det en varsellampe? Vi leser av bilen og finner årsaken.', 'Feilsøking'],
+      ['Klimaanlegg', 'Service, påfylling og reparasjon av AC og klimaanlegg.', 'Klimaanlegg'],
+      ['4-hjulskontroll', 'Riktig hjulstilling gir jevnere dekkslitasje og bedre kjøreegenskaper.', '4-hjulskontroll'],
+      ['Dekk og dekkhotell', 'Dekkskift, nye dekk og trygg oppbevaring mellom sesongene.', 'Dekk'],
+      ['Montering av utstyr', 'Tilbehør og ekstrautstyr montert riktig første gang.', 'Montering'],
+      ['Bilpleie og kupérens', 'Utvendig vask og grundig rens av interiøret.', 'Bilpleie']
+    ];
+    const [statusText, statusColor] = this.status();
+    const ready = s.plate.trim().length >= 4 && s.phone.trim().length >= 8 && s.name.trim();
+    return {
+      showTopbar: this.props.showTopbar ?? true,
+      showHeroImage: this.props.showHeroImage ?? true,
+      slides: [
+        { id: 'hero-verksted', src: 'assets/verksted-fasade.png', ph: 'Fasade', cap: 'Skibåsen 20J, Sørlandsparken' },
+        { id: 'hero-bmw', src: 'assets/bmw.png', ph: 'BMW' },
+        { id: 'hero-elbil', src: 'assets/elbil.png', ph: 'Elbil' },
+        { id: 'hero-mercedes', src: 'assets/mercedes.png', ph: 'Mercedes' }
+      ].map((x, i) => ({ ...x, op: i === s.slide ? 1 : 0, pe: i === s.slide ? 'auto' : 'none', sc: i === s.slide ? 1.06 : 1, bar: i === s.slide ? '#E2551B' : '#CFC9BD', go: () => this.setState({ slide: i }) })),
+      slideNo: String(s.slide + 1).padStart(2, '0') + ' / 04',
+      slideCaption: ['Skibåsen 20J, Sørlandsparken', 'BMW · service etter fabrikkens program', 'Elbil og hybrid · service og reparasjon', 'Mercedes og andre merker · garantien beholdes'][s.slide],
+      pauseSlides: () => this.setState({ paused: true }),
+      playSlides: () => this.setState({ paused: false }),
+      statusText, statusColor,
+      goTop: (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      goTjenester: this.nav('tjenester'), goOm: this.nav('om'), goKontakt: this.nav('kontakt'), goBestill: this.nav('bestill'),
+      perks: [
+        { n: '01', t: 'Garantien beholdes', d: 'Service hos oss følger produsentens krav. Nybilgarantien gjelder som før.' },
+        { n: '02', t: 'Gratis lånebil', d: 'Du står ikke uten bil mens vi skrur på din.' },
+        { n: '03', t: 'Veihjelp i 12 måneder', d: 'Inkludert etter reparasjon hos oss.' },
+        { n: '04', t: '1 års garanti', d: 'På både deler og arbeid. Originaldeler hvis du ønsker.' }
+      ],
+      services: services.map(([t, d, k], i) => ({
+        n: String(i + 1).padStart(2, '0'), t, d,
+        pick: () => { if (!s.picked.includes(k)) this.toggle(k); this.go('bestill'); }
+      })),
+      proofs: [
+        { t: 'BilXtra-verksted', d: 'Del av en landsdekkende kjede av frittstående verksteder.', k: 'Kjede' },
+        { t: 'Godkjent kontrollorgan', d: 'Godkjent av Statens vegvesen for periodisk kjøretøykontroll.', k: 'PKK' },
+        { t: 'Topprangert på Mittanbud', d: 'Høye vurderinger fra kunder som har brukt oss.', k: 'Omtaler' }
+      ],
+      chips: services.map(([, , k]) => {
+        const on = s.picked.includes(k);
+        return { t: k, toggle: () => this.toggle(k), bg: on ? '#141516' : 'transparent', fg: on ? '#F1EEE8' : '#141516', border: on ? '#141516' : '#CFC9BD' };
+      }),
+      plate: s.plate, name: s.name, phone: s.phone, loaner: s.loaner,
+      onPlate: e => this.setState({ plate: e.target.value.toUpperCase() }),
+      onName: e => this.setState({ name: e.target.value }),
+      onPhone: e => this.setState({ phone: e.target.value }),
+      toggleLoaner: () => this.setState({ loaner: !s.loaner }),
+      submitBg: ready ? '#E2551B' : '#8A857B',
+      submitLabel: ready ? 'Send forespørsel' : (s.tried ? 'Fyll inn reg.nr, navn og telefon' : 'Send forespørsel'),
+      submit: () => ready ? this.setState({ sent: true }) : this.setState({ tried: true }),
+      notSent: !s.sent, sent: s.sent,
+      firstName: s.name.trim().split(' ')[0],
+      plateUpper: s.plate.toUpperCase(),
+      summary: (s.picked.length ? s.picked.join(' · ') : 'Ikke spesifisert') + (s.loaner ? ' · Lånebil ønsket' : ''),
+      reset: () => this.setState({ sent: false, tried: false, picked: [], plate: '', name: '', phone: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>
