@@ -598,6 +598,7 @@ legend.field__label { margin-bottom: 12px; }
 .booking__submit.is-ready { background: var(--blue); }
 
 
+.booking__done:focus { outline: none; }
 .booking__done { display: flex; flex-direction: column; gap: 20px; min-height: 360px; justify-content: center; }
 .booking__done-kicker { font-size: 12px; color: var(--success); }
 .booking__done-title { font-weight: 600; font-size: 48px; line-height: .95; }

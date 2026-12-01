@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { bookingTopics, contact, type BookingTopic } from '../data/site'
 import { PlateInput } from './PlateInput'
 
@@ -61,6 +61,22 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
   const [tried, setTried] = useState(false)
   const [sent, setSent] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const doneRef = useRef<HTMLDivElement>(null)
+  const sentOnce = useRef(false)
+
+  // The confirmation is much shorter than the form, so after sending (and after
+  // "Ny bestilling") bring the card back under the sticky header.
+  useEffect(() => {
+    if (!sent && !sentOnce.current) return
+    sentOnce.current = true
+    const card = cardRef.current
+    if (!card) return
+    const header = document.querySelector('.nav')?.getBoundingClientRect().height ?? 0
+    const top = card.getBoundingClientRect().top + window.scrollY - header - 16
+    window.scrollTo({ top, behavior: 'smooth' })
+    if (sent) doneRef.current?.focus({ preventScroll: true })
+  }, [sent])
 
   const errors = validate({ plate, details, name, phone })
   const missing = fieldOrder.filter((f) => errors[f])
@@ -105,7 +121,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
         <div className="booking__hours">{contact.hours}</div>
       </div>
 
-      <div className="booking__card" data-reveal>
+      <div className="booking__card" data-reveal ref={cardRef}>
         {!sent ? (
           <form ref={formRef} className="booking__form" onSubmit={submit} noValidate>
             <p className="booking__required-note">
@@ -240,7 +256,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
             </button>
           </form>
         ) : (
-          <div className="booking__done" role="status">
+          <div className="booking__done" role="status" tabIndex={-1} ref={doneRef}>
             <span className="booking__done-kicker">Forespørsel sendt</span>
             <div className="booking__done-title">Takk, {name.trim().split(' ')[0]}.</div>
             <p>
