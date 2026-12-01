@@ -220,7 +220,7 @@ img { max-width: 100%; }
   padding-top: clamp(72px, 9vw, 128px);
   padding-bottom: clamp(96px, 10vw, 140px);
 }
-.hero__content { max-width: 640px; }
+.hero__content { max-width: 780px; }
 .hero__title {
   margin: 0;
   font-weight: 700;

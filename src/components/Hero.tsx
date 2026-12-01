@@ -15,9 +15,9 @@ export function Hero() {
         <div className="hero__content">
           <p className="hero__kicker">Autorisert bilverksted · Sørlandsparken</p>
           <h1 className="hero__title">
-            Vi fikser bilen.
+            Riktig service.
             <br />
-            Du får lånebil.
+            Trygg på veien.
           </h1>
           <p className="hero__lead">Service og reparasjon på alle bilmerker. Gratis lånebil mens vi jobber.</p>
           <div className="hero__actions">
