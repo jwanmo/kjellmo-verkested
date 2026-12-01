@@ -286,7 +286,9 @@ img { max-width: 100%; }
   align-items: center;
 }
 .approvals__figure { margin: 0; display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
-.approvals__figure img { width: 100%; height: auto; display: block; }
+.approvals__signs { display: flex; flex-direction: column; gap: 20px; }
+.approvals__signs img { width: 100%; height: auto; display: block; box-shadow: 0 1px 2px rgba(20, 21, 22, .12), 0 12px 28px -14px rgba(20, 21, 22, .35); }
+.approvals__signs img:first-child { width: 72%; }
 .approvals__figure figcaption { font-size: 14px; color: var(--text-4); }
 .approvals__title { margin: 0 0 28px; font-size: clamp(36px, 4.4vw, 60px); font-weight: 700; line-height: 1.04; letter-spacing: -.02em; }
 .approvals__list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
