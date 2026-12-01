@@ -10,7 +10,7 @@ const images = Object.fromEntries(
 )
 
 export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) {
-  const [open, setOpen] = useState<string | null>(services[0].title)
+  const [open, setOpen] = useState<string | null>(null)
 
   return (
     <section id="tjenester" className="svc">
@@ -42,7 +42,7 @@ export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) 
                           <span className="svc__row-title">{s.title}</span>
                           <span className="svc__row-short">{s.short}</span>
                         </span>
-                        <span className="svc__plus" aria-hidden />
+                        <span className="svc__chevron" aria-hidden />
                       </button>
                       <div className="svc__panel" id={id} role="region" aria-label={s.title}>
                         <div className="svc__panel-inner">
