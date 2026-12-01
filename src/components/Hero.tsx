@@ -13,7 +13,7 @@ export function Hero() {
 
       <div className="container hero__inner">
         <div className="hero__content">
-          <p className="hero__kicker">Autorisert bilverksted · Sørlandsparken</p>
+          <p className="hero__kicker">Godkjent el-bil-verksted · Sørlandsparken</p>
           <h1 className="hero__title">
             Riktig service.
             <br />

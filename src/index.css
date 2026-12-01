@@ -277,6 +277,27 @@ img { max-width: 100%; }
   .perks__inner li:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
 
+/* ---------- Approvals ---------- */
+.approvals { padding: clamp(64px, 8vw, 112px) 0; }
+.approvals__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+}
+.approvals__figure { margin: 0; display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
+.approvals__figure img { width: 100%; height: auto; display: block; }
+.approvals__figure figcaption { font-size: 14px; color: var(--text-4); }
+.approvals__title { margin: 0 0 28px; font-size: clamp(36px, 4.4vw, 60px); font-weight: 700; line-height: 1.04; letter-spacing: -.02em; }
+.approvals__list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.approvals__list li { display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.approvals__list strong { font-size: clamp(19px, 1.7vw, 22px); font-weight: 700; }
+.approvals__list span { font-size: 16px; line-height: 1.55; color: var(--text-3); max-width: 480px; }
+@media (max-width: 800px) {
+  .approvals__inner { grid-template-columns: 1fr; }
+  .approvals__figure { max-width: 420px; }
+}
+
 /* ---------- Services ---------- */
 .svc { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .svc__inner {

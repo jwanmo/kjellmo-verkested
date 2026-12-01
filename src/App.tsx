@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { About } from './components/About'
+import { Approvals } from './components/Approvals'
 import { Booking } from './components/Booking'
 import { Brands } from './components/Brands'
 import { Contact } from './components/Contact'
@@ -30,6 +31,7 @@ export default function App() {
       <main>
         <Hero />
         <Perks />
+        <Approvals />
         <Services onBook={bookService} />
         <Brands />
         <About />
