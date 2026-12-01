@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import logo from '../assets/logo-kjellemo-gra.png'
+import logo from '../assets/logo-kjellemo-gra.webp'
 import { contact } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useOpeningStatus } from '../hooks/useOpeningStatus'
