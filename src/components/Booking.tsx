@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { bookingTopics, contact, type BookingTopic } from '../data/site'
 import { PlateInput } from './PlateInput'
 
@@ -8,6 +8,44 @@ interface Props {
   onClearPicked: () => void
 }
 
+type Field = 'plate' | 'details' | 'name' | 'phone'
+
+const fieldOrder: Field[] = ['plate', 'details', 'name', 'phone']
+
+const fieldLabel: Record<Field, string> = {
+  plate: 'Registreringsnummer',
+  details: 'Beskrivelse',
+  name: 'Navn',
+  phone: 'Telefon',
+}
+
+function validate(v: Record<Field, string>): Partial<Record<Field, string>> {
+  const errors: Partial<Record<Field, string>> = {}
+  const plate = v.plate.replace(/\s/g, '')
+  if (!plate) errors.plate = 'Skriv inn registreringsnummeret'
+  else if (plate.length < 4) errors.plate = 'Sjekk registreringsnummeret, for eksempel AB 12345'
+
+  if (v.details.trim().length < 3) errors.details = 'Beskriv kort hva det gjelder'
+
+  if (!v.name.trim()) errors.name = 'Skriv inn navnet ditt'
+
+  const digits = v.phone.replace(/\D/g, '')
+  if (!digits) errors.phone = 'Skriv inn telefonnummeret ditt'
+  else if (digits.length < 8) errors.phone = 'Telefonnummeret må ha minst 8 siffer'
+
+  return errors
+}
+
+function Req() {
+  return (
+    <>
+      <span className="req" aria-hidden>
+        *
+      </span>
+      <span className="sr-only"> (må fylles ut)</span>
+    </>
+  )
+}
 
 export function Booking({ picked, onToggle, onClearPicked }: Props) {
   const [plate, setPlate] = useState('')
@@ -15,29 +53,41 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
   const [phone, setPhone] = useState('')
   const [details, setDetails] = useState('')
   const [loaner, setLoaner] = useState(true)
+  const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({})
   const [tried, setTried] = useState(false)
   const [sent, setSent] = useState(false)
+  const formRef = useRef<HTMLFormElement>(null)
 
-  const ready = plate.trim().length >= 4 && phone.trim().length >= 8 && name.trim().length > 0
+  const errors = validate({ plate, details, name, phone })
+  const missing = fieldOrder.filter((f) => errors[f])
+  const ready = missing.length === 0
+  const show = (f: Field) => Boolean((tried || touched[f]) && errors[f])
+  const touch = (f: Field) => () => setTouched((t) => ({ ...t, [f]: true }))
+  const errId = (f: Field) => (show(f) ? `err-${f}` : undefined)
 
   // UI only: no request is sent, the confirmation is shown locally.
   function submit(e: React.FormEvent) {
     e.preventDefault()
-    if (ready) setSent(true)
-    else setTried(true)
+    if (ready) {
+      setSent(true)
+      return
+    }
+    setTried(true)
+    const el = formRef.current?.querySelector<HTMLElement>(`#booking-${missing[0]}`)
+    el?.focus({ preventScroll: true })
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }
 
   function reset() {
     setSent(false)
     setTried(false)
+    setTouched({})
     setPlate('')
     setName('')
     setPhone('')
     setDetails('')
     onClearPicked()
   }
-
-  const label = !ready && tried ? 'Fyll inn reg.nr, navn og telefon' : 'Send forespørsel'
 
   return (
     <section id="bestill" className="container booking">
@@ -52,11 +102,33 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
 
       <div className="booking__card" data-reveal>
         {!sent ? (
-          <form className="booking__form" onSubmit={submit} noValidate>
-            <label className="field">
-              <span className="field__label">Registreringsnummer</span>
-              <PlateInput value={plate} onChange={setPlate} />
-            </label>
+          <form ref={formRef} className="booking__form" onSubmit={submit} noValidate>
+            <p className="booking__required-note">
+              Felt merket med{' '}
+              <span className="req" aria-hidden>
+                *
+              </span>{' '}
+              må fylles ut
+            </p>
+
+            <div className="field">
+              <label className="field__label" htmlFor="booking-plate">
+                Registreringsnummer
+                <Req />
+              </label>
+              <PlateInput
+                id="booking-plate"
+                value={plate}
+                onChange={setPlate}
+                onBlur={touch('plate')}
+                invalid={show('plate')}
+                describedBy={errId('plate')}
+                required
+              />
+              <span className="field__error" id="err-plate" aria-live="polite">
+                {show('plate') ? errors.plate : ''}
+              </span>
+            </div>
 
             <fieldset className="field">
               <legend className="field__label">Hva gjelder det?</legend>
@@ -78,34 +150,72 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
               </div>
             </fieldset>
 
-            <label className="field">
-              <span className="field__label">Beskriv kort hva det gjelder</span>
+            <div className="field">
+              <label className="field__label" htmlFor="booking-details">
+                Beskriv kort hva det gjelder
+                <Req />
+              </label>
               <textarea
-                className="box-input"
+                id="booking-details"
+                className={`box-input${show('details') ? ' is-invalid' : ''}`}
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
+                onBlur={touch('details')}
                 rows={3}
                 maxLength={500}
+                required
+                aria-invalid={show('details') || undefined}
+                aria-describedby={errId('details')}
                 placeholder="F.eks. bytte bremseklosser foran, oljeskift, eller det piper når jeg bremser"
               />
-            </label>
+              <span className="field__error" id="err-details" aria-live="polite">
+                {show('details') ? errors.details : ''}
+              </span>
+            </div>
 
             <div className="booking__row">
-              <label className="field field--tight">
-                <span className="field__label">Navn</span>
-                <input className="line-input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
-              </label>
-              <label className="field field--tight">
-                <span className="field__label">Telefon</span>
+              <div className="field field--tight">
+                <label className="field__label" htmlFor="booking-name">
+                  Navn
+                  <Req />
+                </label>
                 <input
-                  className="line-input"
+                  id="booking-name"
+                  className={`line-input${show('name') ? ' is-invalid' : ''}`}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  onBlur={touch('name')}
+                  autoComplete="name"
+                  required
+                  aria-invalid={show('name') || undefined}
+                  aria-describedby={errId('name')}
+                />
+                <span className="field__error" id="err-name" aria-live="polite">
+                  {show('name') ? errors.name : ''}
+                </span>
+              </div>
+              <div className="field field--tight">
+                <label className="field__label" htmlFor="booking-phone">
+                  Telefon
+                  <Req />
+                </label>
+                <input
+                  id="booking-phone"
+                  className={`line-input${show('phone') ? ' is-invalid' : ''}`}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
+                  onBlur={touch('phone')}
                   inputMode="tel"
                   type="tel"
                   autoComplete="tel"
+                  required
+                  aria-invalid={show('phone') || undefined}
+                  aria-describedby={errId('phone')}
                 />
-              </label>
+                <span className="field__error" id="err-phone" aria-live="polite">
+                  {show('phone') ? errors.phone : ''}
+                </span>
+              </div>
             </div>
 
             <label className="checkbox">
@@ -113,8 +223,15 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
               Jeg ønsker gratis lånebil
             </label>
 
+            {tried && !ready && (
+              <div className="booking__summary" role="alert">
+                {missing.length === 1 ? 'Ett felt mangler' : `${missing.length} felt mangler`}:{' '}
+                {missing.map((f) => fieldLabel[f]).join(', ')}
+              </div>
+            )}
+
             <button type="submit" className={`booking__submit${ready ? ' is-ready' : ''}`}>
-              <span>{label}</span>
+              <span>Send forespørsel</span>
             </button>
           </form>
         ) : (

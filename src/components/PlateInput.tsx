@@ -2,12 +2,16 @@ interface Props {
   id?: string
   value: string
   onChange: (v: string) => void
+  onBlur?: () => void
+  invalid?: boolean
+  describedBy?: string
+  required?: boolean
 }
 
 /** Norwegian licence plate styled input: flag + N strip on the left. */
-export function PlateInput({ id, value, onChange }: Props) {
+export function PlateInput({ id, value, onChange, onBlur, invalid, describedBy, required }: Props) {
   return (
-    <div className="plate">
+    <div className={`plate${invalid ? ' is-invalid' : ''}`}>
       <div className="plate__country" aria-hidden>
         <svg className="plate__flag" viewBox="0 0 22 16" width="22" height="16">
           <rect width="22" height="16" fill="#BA0C2F" />
@@ -20,6 +24,10 @@ export function PlateInput({ id, value, onChange }: Props) {
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value.toUpperCase())}
+        onBlur={onBlur}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        aria-required={required || undefined}
         placeholder="AB 12345"
         maxLength={8}
         autoComplete="off"
