@@ -1,13 +1,31 @@
 import { useState } from 'react'
 import { serviceGroups, services } from '../data/services'
+import {
+  ClipboardCheck,
+  Crosshair,
+  Disc,
+  Droplet,
+  PackagePlus,
+  ScanSearch,
+  Snowflake,
+  SprayCan,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react'
 import type { BookingTopic } from '../data/site'
 
-// Drop a photo named after a service's slug (e.g. eu-kontroll.jpg) into src/assets/tjenester/ and it shows up.
-const images = Object.fromEntries(
-  Object.entries(
-    import.meta.glob<string>('../assets/tjenester/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' }),
-  ).map(([path, url]) => [path.split('/').pop()!.replace(/\.\w+$/, ''), url]),
-)
+const icons: Record<string, LucideIcon> = {
+  service: Droplet,
+  'eu-kontroll': ClipboardCheck,
+  reparasjon: Wrench,
+  feilsoking: ScanSearch,
+  klimaanlegg: Snowflake,
+  hjulstilling: Crosshair,
+  dekk: Disc,
+  montering: PackagePlus,
+  bilpleie: SprayCan,
+}
+
 
 export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) {
   const [open, setOpen] = useState<string | null>(null)
@@ -36,7 +54,10 @@ export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) 
                         onClick={() => setOpen(isOpen ? null : s.title)}
                       >
                         <span className="svc__icon" aria-hidden>
-                          {images[s.slug] && <img src={images[s.slug]} alt="" loading="lazy" />}
+                          {(() => {
+                            const Icon = icons[s.slug]
+                            return Icon ? <Icon size={20} strokeWidth={1.5} /> : null
+                          })()}
                         </span>
                         <span className="svc__row-main">
                           <span className="svc__row-title">{s.title}</span>
