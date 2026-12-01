@@ -35,6 +35,9 @@ export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) 
                         aria-controls={id}
                         onClick={() => setOpen(isOpen ? null : s.title)}
                       >
+                        <span className="svc__icon" aria-hidden>
+                          {images[s.slug] && <img src={images[s.slug]} alt="" loading="lazy" />}
+                        </span>
                         <span className="svc__row-main">
                           <span className="svc__row-title">{s.title}</span>
                           <span className="svc__row-short">{s.short}</span>
@@ -44,9 +47,6 @@ export function Services({ onBook }: { onBook: (topic: BookingTopic) => void }) 
                       <div className="svc__panel" id={id} role="region" aria-label={s.title}>
                         <div className="svc__panel-inner">
                           <div className="svc__body">
-                            {images[s.slug] && (
-                              <img className="svc__img" src={images[s.slug]} alt={s.title} loading="lazy" />
-                            )}
                             <div className="svc__cols">
                               <div>
                                 <span className="svc__label">Dette gjør vi</span>

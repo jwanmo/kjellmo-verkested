@@ -13,4 +13,4 @@ npm run build    # static output in dist/ (relative paths, deployable anywhere)
 - UI only, no backend: the booking form validates and shows the confirmation locally; nothing is sent.
 - `npm run build:single` makes one self-contained `dist-single/index.html` (images inlined) that can be opened directly or sent to the client.- Service photos: put an image named after the service's `slug` in `src/assets/tjenester/`
   (`service`, `eu-kontroll`, `reparasjon`, `feilsoking`, `klimaanlegg`, `hjulstilling`, `dekk`, `montering`, `bilpleie`;
-  `.jpg`, `.png` or `.webp`). It appears at the top of that service when opened. Services without a photo show none.
+  `.jpg`, `.png` or `.webp`). It shows as the icon in that service row.

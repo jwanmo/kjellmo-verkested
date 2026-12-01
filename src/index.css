@@ -300,16 +300,19 @@ img { max-width: 100%; }
 .svc__row {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 28px;
+  grid-template-columns: 96px 1fr 28px;
   align-items: center;
   gap: 20px;
-  padding: 22px 0;
+  padding: 16px 0;
   border: 0;
   background: transparent;
   text-align: left;
   cursor: pointer;
   color: var(--ink);
 }
+.svc__icon { width: 96px; height: 60px; display: flex; align-items: center; justify-content: center; }
+.svc__icon img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; transition: transform .25s ease; }
+.svc__row:hover .svc__icon img, .svc__item.is-open .svc__icon img { transform: scale(1.08); }
 .svc__row-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .svc__row-title { font-size: clamp(21px, 2vw, 26px); font-weight: 700; letter-spacing: -.01em; line-height: 1.15; transition: color .15s, transform .25s ease; }
 .svc__row:hover .svc__row-title { transform: translateX(6px); }
@@ -337,8 +340,7 @@ img { max-width: 100%; }
 .svc__item.is-open .svc__panel { grid-template-rows: 1fr; }
 .svc__panel-inner { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s .3s; }
 .svc__item.is-open .svc__panel-inner { visibility: visible; transition: visibility 0s; }
-.svc__body { padding: 4px 0 28px; display: flex; flex-direction: column; gap: 24px; }
-.svc__img { width: 100%; max-width: 600px; aspect-ratio: 3 / 2; object-fit: contain; display: block; background: #fff; border: 1px solid var(--line); animation: riseIn .6s cubic-bezier(.2, .7, .2, 1) both; }
+.svc__body { padding: 4px 0 28px 116px; display: flex; flex-direction: column; gap: 24px; }
 .svc__desc { margin: 0; max-width: 620px; font-size: 17px; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
 .svc__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 24px; }
 .svc__label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; }
@@ -351,8 +353,10 @@ img { max-width: 100%; }
 .svc__meta { font-size: 14.5px; color: var(--text-3); white-space: nowrap; }
 .svc__note { margin: 0; font-size: 15px; color: var(--text-3); }
 
+@media (max-width: 640px) { .svc__body { padding-left: 0 !important; } }
 @media (max-width: 480px) {
-  .svc__row { gap: 14px; }
+  .svc__row { grid-template-columns: 64px 1fr 28px; gap: 14px; }
+  .svc__icon { width: 64px; height: 44px; }
 }
 
 /* ---------- Brands ---------- */
