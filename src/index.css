@@ -277,27 +277,6 @@ img { max-width: 100%; }
   .perks__inner li:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
 
-/* ---------- Approvals ---------- */
-.approvals { padding: clamp(64px, 8vw, 112px) 0; }
-.approvals__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(36px, 6vw, 96px);
-  align-items: center;
-}
-.approvals__figure { margin: 0; display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
-.approvals__figure img { width: 100%; height: auto; display: block; }
-.approvals__figure figcaption { font-size: 14px; color: var(--text-4); }
-.approvals__title { margin: 0 0 28px; font-size: clamp(36px, 4.4vw, 60px); font-weight: 700; line-height: 1.04; letter-spacing: -.02em; }
-.approvals__list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-.approvals__list li { display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-.approvals__list strong { font-size: clamp(19px, 1.7vw, 22px); font-weight: 700; }
-.approvals__list span { font-size: 16px; line-height: 1.55; color: var(--text-3); max-width: 480px; }
-@media (max-width: 800px) {
-  .approvals__inner { grid-template-columns: 1fr; }
-  .approvals__figure { max-width: 420px; }
-}
-
 /* ---------- Services ---------- */
 .svc { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .svc__inner {
@@ -414,10 +393,59 @@ img { max-width: 100%; }
 }
 .about__title { margin: 0; font-weight: 700; font-size: clamp(40px, 5vw, 72px); line-height: 1.02; text-wrap: balance; }
 .about__text { margin: 28px 0 0; max-width: 500px; font-size: 18px; line-height: 1.55; color: #c9c4ba; text-wrap: pretty; }
-.about__text--follow { margin-top: 18px; }
-.about__figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.about__figure img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
-.about__figure figcaption { font-size: 14px; color: var(--muted-dark); }
+.about__approvals { list-style: none; margin: 36px 0 0; padding: 0; max-width: 520px; border-top: 1px solid rgba(241, 238, 232, .18); }
+.about__approvals li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid rgba(241, 238, 232, .18); }
+.about__approvals strong { display: block; font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.about__approvals li > span:last-child > span { font-size: 15.5px; line-height: 1.5; color: #c9c4ba; }
+.about__check {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  margin-top: -1px;
+  border-radius: 50%;
+  background: var(--blue-light);
+}
+.about__check::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  width: 6px;
+  height: 12px;
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.about__collage { position: relative; margin: 0 0 0 auto; width: 100%; max-width: 620px; padding: 0 0 22% 0; }
+.about__photo { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.about__sign {
+  position: absolute;
+  left: -6%;
+  bottom: 28px;
+  width: 42%;
+  height: auto;
+  display: block;
+  border: 6px solid var(--paper);
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .6);
+  transform: rotate(-3deg);
+  transition: transform .4s ease;
+}
+.about__collage:hover .about__sign { transform: rotate(0deg) scale(1.02); }
+.about__collage figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted-dark);
+}
+@media (max-width: 560px) {
+  .about__collage { padding-bottom: 0; }
+  .about__sign { position: relative; left: auto; bottom: auto; width: 58%; margin: -22% 0 0 4%; }
+  .about__collage figcaption { position: static; width: auto; margin-top: 14px; }
+}
 
 /* ---------- Booking ---------- */
 .booking {
