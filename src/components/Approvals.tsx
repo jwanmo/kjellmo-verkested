@@ -1,5 +1,4 @@
-import elbilSkilt from '../assets/godkjent-elbil.webp'
-import vegvesenSkilt from '../assets/godkjent-vegvesen.webp'
+import skilt from '../assets/godkjent-skilt.webp'
 
 const approvals = [
   {
@@ -17,10 +16,7 @@ export function Approvals() {
     <section id="godkjent" className="approvals">
       <div className="container approvals__inner">
         <figure className="approvals__figure" data-reveal>
-          <div className="approvals__signs">
-            <img src={elbilSkilt} alt="Skilt: BilXtra godkjent el-bil verksted" width={500} height={480} loading="lazy" />
-            <img src={vegvesenSkilt} alt="Skilt: Godkjent av Statens vegvesen, Bilverksted 01" width={700} height={400} loading="lazy" />
-          </div>
+          <img src={skilt} alt="Skiltene BilXtra godkjent el-bil verksted og Godkjent av Statens vegvesen på veggen" width={560} height={670} loading="lazy" />
           <figcaption>Skiltene ved inngangen i Skibåsen 20J.</figcaption>
         </figure>
         <div className="approvals__body" data-reveal>
