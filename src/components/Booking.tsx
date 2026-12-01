@@ -25,9 +25,13 @@ function validate(v: Record<Field, string>): Partial<Record<Field, string>> {
   if (!plate) errors.plate = 'Skriv inn registreringsnummeret'
   else if (plate.length < 4) errors.plate = 'Sjekk registreringsnummeret, for eksempel AB 12345'
 
-  if (v.details.trim().length < 3) errors.details = 'Beskriv kort hva det gjelder'
+  const words = v.details.trim().split(/\s+/).filter((w) => /\p{L}/u.test(w))
+  if (!v.details.trim()) errors.details = 'Beskriv kort hva det gjelder'
+  else if (words.length < 2) errors.details = 'Skriv litt mer, minst to ord'
 
+  const letters = (v.name.match(/\p{L}/gu) ?? []).length
   if (!v.name.trim()) errors.name = 'Skriv inn navnet ditt'
+  else if (letters < 2) errors.name = 'Skriv inn hele navnet ditt'
 
   const digits = v.phone.replace(/\D/g, '')
   if (!digits) errors.phone = 'Skriv inn telefonnummeret ditt'
