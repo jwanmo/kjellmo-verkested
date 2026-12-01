@@ -56,7 +56,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [details, setDetails] = useState('')
-  const [loaner, setLoaner] = useState(true)
+  const [loaner, setLoaner] = useState(false)
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({})
   const [tried, setTried] = useState(false)
   const [sent, setSent] = useState(false)
@@ -90,6 +90,7 @@ export function Booking({ picked, onToggle, onClearPicked }: Props) {
     setName('')
     setPhone('')
     setDetails('')
+    setLoaner(false)
     onClearPicked()
   }
 
