@@ -17,6 +17,7 @@
   --open: #3cb46e;
   --closed: #c9a227;
   --success: #2e8a52;
+  --approved: #2fa35f;
   --error: #b42318;
   --font: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --gutter: 28px;
@@ -400,7 +401,7 @@ img { max-width: 100%; }
   height: 28px;
   margin-top: -1px;
   border-radius: 50%;
-  background: var(--blue-light);
+  background: var(--approved);
 }
 .about__check::after {
   content: '';
@@ -409,8 +410,8 @@ img { max-width: 100%; }
   top: 6px;
   width: 6px;
   height: 12px;
-  border-right: 2.5px solid var(--ink);
-  border-bottom: 2.5px solid var(--ink);
+  border-right: 2.5px solid #fff;
+  border-bottom: 2.5px solid #fff;
   transform: rotate(45deg);
 }
 
